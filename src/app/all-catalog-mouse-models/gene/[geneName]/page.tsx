@@ -13,6 +13,7 @@ import GeneHubPiTaxonomyMatrix from '@/components/gene-expansion/GeneHubPiTaxono
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getModelsByGene, getRelatedGenes, indexableTier4ParamsForModels } from '@/lib/catalog/serverCatalog';
+import { canonicalGeneFor } from '@/lib/catalog/geneAliases';
 import type { ServerCatalogModel } from '@/lib/catalog/serverCatalog';
 import { availabilityColor, availabilityLabel, stockFormsFor } from '@/lib/catalog/availability';
 import { modelTypeAbbrev } from '@/lib/catalog/modelType';
@@ -168,7 +169,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   let title =
     override?.title ??
     (usePriorityMeta && priority && !(focusType !== undefined && focusType.length > 0)
-      ? buildPriorityGeneTitle(geneName, priority.humanSymbol, models.length)
+      ? buildPriorityGeneTitle(geneName, priority.humanSymbol, models.length, {
+          hasHumanized: types.some((t) => /humanized/i.test(t)),
+        })
       : buildCatalogGeneTitle(geneName, types, {
           focusType,
           humanSymbol: priority?.humanSymbol,
@@ -211,6 +214,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 export default async function GenePage({ params, searchParams }: Props) {
   const { geneName: rawParam } = await params;
   const geneName = decodeURIComponent(rawParam);
+
+  // Aliased catalog gene names (hAPOE2, hAPOE4, hAPOE4(E1, ...) consolidate
+  // onto their canonical gene hub so link equity and relevance land on one URL.
+  const aliasTarget = canonicalGeneFor(geneName);
+  if (aliasTarget) {
+    permanentRedirect(`/all-catalog-mouse-models/gene/${encodeURIComponent(aliasTarget)}/`);
+  }
+
   const qs = await searchParams;
 
   if (qs?.type || qs?.tissue || qs?.driver) {
@@ -253,6 +264,15 @@ export default async function GenePage({ params, searchParams }: Props) {
 
   const types = [...new Set(models.map(m => m.modelType))].filter(Boolean);
   const typeStr = types.length > 0 ? types.slice(0, 3).join(', ') : 'genetically engineered';
+
+  // Single source for the FAQ: this page emitted FAQPage JSON-LD whose
+  // questions appeared nowhere in the rendered body, which is exactly what
+  // Google's structured data policy prohibits. Render these and mark them up
+  // from the same array so the two can never drift apart again.
+  const hubFaqs = buildTierGeneModFaqs({
+    gene: geneName,
+    modLabel: types[0] || 'mouse model',
+  });
   const canonical = `${BASE_URL}/all-catalog-mouse-models/gene/${encodeURIComponent(geneName)}/`;
 
   const priority = getPriorityGeneByMouseSymbol(geneName);
@@ -939,6 +959,30 @@ export default async function GenePage({ params, searchParams }: Props) {
           </section>
         )}
 
+        {/* FAQ — must stay rendered: the FAQPage schema below is built from
+            this same array, and schema may only describe visible content. */}
+        <section style={{ backgroundColor: '#f8f9fa', padding: '60px 20px' }}>
+          <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+            <h2 style={{
+              fontSize: '1.5rem', fontWeight: 700, color: '#0a253c',
+              marginBottom: '24px',
+            }}>
+              {geneName} mouse model FAQ
+            </h2>
+            {hubFaqs.map((f) => (
+              <div key={f.question} style={{ marginBottom: '24px' }}>
+                <h3 style={{
+                  fontSize: '1.05rem', fontWeight: 700, color: '#0a253c',
+                  marginBottom: '6px',
+                }}>
+                  {f.question}
+                </h3>
+                <p style={{ color: '#444', lineHeight: 1.75, margin: 0 }}>{f.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <BreedThisLineWithItl lineName={geneName} />
 
         {/* CTA */}
@@ -996,10 +1040,7 @@ export default async function GenePage({ params, searchParams }: Props) {
               },
               {
                 '@type': 'FAQPage',
-                mainEntity: buildTierGeneModFaqs({
-                  gene: geneName,
-                  modLabel: types[0] || 'mouse model',
-                }).map((f) => ({
+                mainEntity: hubFaqs.map((f) => ({
                   '@type': 'Question',
                   name: f.question,
                   acceptedAnswer: { '@type': 'Answer', text: f.answer },
