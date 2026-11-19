@@ -21,8 +21,8 @@
  *   link: "https://pubmed.ncbi.nlm.nih.gov/xxxxx/"
  * }
  * 
- * Last updated: 2026-08-19
- * Source: 2026 Publications.docx (ingenious targeting laboratory team, Ready to be Updated: 8/3/26)
+ * Last updated: 2026-11-19
+ * Source: 2026 Publications.docx (ingenious targeting laboratory team, Ready to be Updated: 11/17/26)
  */
 
 export interface Publication {
@@ -42,6 +42,70 @@ export interface PublicationsByYear {
 export const publicationsByYear: PublicationsByYear = {
   "2026": [
     {
+      authors: "Seabrook LT, Aukema RJ, Schmidt BD, Edwards JA, Hall AG, Ventura BF, Foilb AR, Ponomareva OY, Potter DN, Chace NS, Ressler KJ, Leiser SC, Mermelstein SG, Bardehle S, Carlezon WA Jr.",
+      year: 2026,
+      title: "PDE4B deficiency in female mice leads to enhanced extinction learning and blunted stress reactivity",
+      journal: "Behav Brain Res",
+      volume: ".(518):116550.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42957137/"
+    },
+    {
+      authors: "Pesini A, Sanchez-Quintero MJ, Lopez-Gomez C, Barriocanal-Casado E, Hidalgo-Gutierrez A, Nyvltova E, Rorbach J, Kleiner G, Ting MT, Garcia C, Dec-Prat L, Tanji K, Damoci CB, McFarland R, Taylor RW, Minczuk M, Barrientos A, Quinzii CM.",
+      year: 2026,
+      title: "RMND1 dysfunction causes OXPHOS deficiency and alters mitoribosomal protein homeostasis in vivo",
+      journal: "EMBO Mol Med.",
+      volume: "Online ahead of print.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42875586/"
+    },
+    {
+      authors: "Pitt K, Pinto F, AlHousami T, Mochida Y, Senoo M.",
+      year: 2026,
+      title: "Δ4-p63 Enhances Epithelial Stem Cell Clonogenicity and Cooperates with Oncogenic KRAS to Promote Squamous Dysplasia",
+      journal: "Res Sq.",
+      volume: "Online ahead of print.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42926904/"
+    },
+    {
+      authors: "Smith TC, Tauer LA, Friedline RH, Hu X, Tran D, Luo YE, Hadjout-Rabi N, Barton ER, Kim JK, Luna EJ.",
+      year: 2026,
+      title: "Increased Insulin Action, Glucose Metabolism and Muscle Function in Supervillin-Knockout and Supervillin-Mutant Mice",
+      journal: "Cytoskeleton.",
+      volume: "Online ahead of print.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42747279/"
+    },
+    {
+      authors: "Wright NE, Kennedy DE, Ai J, Veselits ML, Attaway M, Yoon YM, Durkee MS, Veselits J, Maienschein-Cline M, Mandal M, Clark MR.",
+      year: 2026,
+      title: "BRWD1 directs B cell epigenetic states required for germinal center initiation, maintenance and function",
+      journal: "Nat Commun.",
+      volume: "1(17):10712.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42864370/"
+    },
+    {
+      authors: "Duval V, Aubert M, Ramazanova A, Alayrac P, Sakalli ET, Cochain C, Hamidou F, Achab Ali A, Vilar J, Lemitre M, Camus SM, Masri B, Jockers R, Dam J, Durroux T, Silvestre JS, Levoye A.",
+      year: 2026,
+      title: "The CXCL12γ/ACKR3 Axis Is a Critical Determinant of Myocardial Angiogenesis and Functional Recovery After Infarction",
+      journal: "JACC Basic Transl Sci.",
+      volume: "9(11):101652.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42804830/"
+    },
+    {
+      authors: "Jalali S, Natesampillai S, Nie Z, Zhang Y, Can I, Chandrasekar AP, Hameister BM, Correia C, Zhao TV, Mun DG, Garcia-Rivera E, Matson R, Krogman A, Maynes MA, Batchelor R, Monie DD, Li H, Behfar A, Kenderian SS, Pandey A, Ansell SM, Taner T, Weyand C, Billadeau DD, Badley AD.",
+      year: 2026,
+      title: "TRAIL splice variant TRAILshort disrupts T cell receptor signaling and promotes immune tolerance in vivo",
+      journal: "J Clin Invest.",
+      volume: "15(136):e194449.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42544577/"
+    },
+    {
+      authors: "Dellacecca ER, Hirdler JB, Barham W, Li Y, Gicobi JK, Yan Y, Dong H.",
+      year: 2026,
+      title: "CD8+ T-cell effector programming is epigenetically regulated by DUSP2 through BAF complex-driven chromatin remodeling",
+      journal: "J Immunol.",
+      volume: "7(215): vkag202.",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42522262/"
+    },
+    {
       authors: "Wang Y, Noë A, Truong-Ong L, Hekimi S.",
       year: 2026,
       title: "Clarifying the molecular mechanisms underlying the lethal in vitro cellular effects and mild organismal phenotype of SOD1 loss",
@@ -54,7 +118,7 @@ export const publicationsByYear: PublicationsByYear = {
       year: 2026,
       title: "PD-1 regulates latent effector differentiation of thymic cytotoxic CD8+ T cells",
       journal: "Nat Commun.",
-      volume: "Online ahead of print",
+      volume: "1(17): 6769",
       link: "https://pubmed.ncbi.nlm.nih.gov/42177167/"
     },
     {
@@ -69,8 +133,8 @@ export const publicationsByYear: PublicationsByYear = {
       authors: "Chakrabarty RP, Van Vranken JG, Aoi Y, Poor TA, McElroy GS, Vasan K, Soliman SHA, Iwanaszko M, Grant RA, Howard BC, Reczek CR, Chandel AD, Kahl M, Xu Z, Helmin KA, Jin Q, Wang D, Gao P, Blum JLE, Sebo ZL, Yue F, Ma YC, Davidson SM, Gygi SP, Weinberg SE, Singer BD, Han S, Shilatifard A, Chandel NS.",
       year: 2026,
       title: "Mitochondrial L-2-hydroxyglutarate is a physiological signalling metabolite",
-      journal: "Nature",
-      volume: ". Online ahead of print.",
+      journal: "Nature.",
+      volume: "8124(655): 1037-1047",
       link: "https://pubmed.ncbi.nlm.nih.gov/42162436/"
     },
     {
@@ -94,7 +158,7 @@ export const publicationsByYear: PublicationsByYear = {
       year: 2026,
       title: "Glycosylation of the murine cardiac channel TRPM4 is altered by the pathogenic p.I376T variant",
       journal: "Exp Physiol.",
-      volume: "Online ahead of print.",
+      volume: "7(111): 3294-3309.",
       link: "https://pubmed.ncbi.nlm.nih.gov/42052727/",
       afterTitle: " "
     },
@@ -158,8 +222,8 @@ export const publicationsByYear: PublicationsByYear = {
       authors: "Xi Y, Liu L, Kim JW, Zhang M, Wang X, Abdirassil A, Xu M, Ren S, Wang Q, Yang D, Xu P, Xie W.",
       year: 2026,
       title: "Targeting ADAR1-mediated RNA editing inhibits hepatic stellate cell activation and liver fibrosis by enhancing HSC-intrinsic innate immunity",
-      journal: "Gut",
-      volume: ". Online ahead of print.",
+      journal: "Gut.",
+      volume: "9(75): 1801-1815",
       link: "https://pubmed.ncbi.nlm.nih.gov/41554631/"
     },
     {
