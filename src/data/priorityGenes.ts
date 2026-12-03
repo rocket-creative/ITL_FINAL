@@ -896,6 +896,12 @@ const METABOLISM_GENE_SPECS: ReadonlyArray<{ human: string; aliases?: readonly s
   { human: "ATP5MX" },
   { human: "ATP5MY" },
   { human: "ATP5MZ" },
+  // PNPLA lipase family. Catalog carries knockout, conditional, humanized and
+  // I148M point-mutation lines across these four loci.
+  { human: "PNPLA2", aliases: ["ATGL", "desnutrin"] },
+  { human: "PNPLA3", aliases: ["adiponutrin", "hPNPLA3", "I148M"] },
+  { human: "PNPLA7", aliases: ["NRE"] },
+  { human: "PNPLA8", aliases: ["iPLA2-gamma"] },
 ];
 
 function dedupeByHumanSymbol(genes: PriorityGene[]): PriorityGene[] {

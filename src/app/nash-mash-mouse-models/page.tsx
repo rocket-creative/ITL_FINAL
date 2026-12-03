@@ -58,8 +58,8 @@ const specializedDietModels = [
 ];
 
 // Lipid Metabolism Genes
-const lipidMetabolismGenes = [
-  { name: "PNPLA3 I148M Knockin", description: "The most common genetic risk variant for fatty liver disease in humans. Knockin mice with the human I148M variant develop more severe steatosis and fibrosis on lipogenic diets." },
+const lipidMetabolismGenes: { name: string; description: string; href?: string }[] = [
+  { name: "PNPLA3 I148M Knockin", description: "The main genetic determinant of steatotic liver disease in humans. I148M knockin mice have normal liver fat on chow and two to three fold higher liver fat on a high sucrose diet, without a change in glucose handling.", href: "/all-catalog-mouse-models/gene/Pnpla3" },
   { name: "TM6SF2 E167K Knockin", description: "Second most common variant. Affects VLDL secretion and hepatic lipid accumulation." },
   { name: "HSD17B13 Loss of Function", description: "Protective variant in humans. HSD17B13 knockout mice show altered lipid metabolism." },
   { name: "MBOAT7 Variants", description: "Membrane bound O acyltransferase 7 variants affect phospholipid remodeling." }
@@ -414,7 +414,15 @@ export default function NashMashMouseModelsPage() {
                 <div className="space-y-3">
                   {lipidMetabolismGenes.map((gene, index) => (
                     <div key={index} style={{ borderBottom: index < lipidMetabolismGenes.length - 1 ? '1px solid rgba(255,255,255,0.2)' : 'none', paddingBottom: '10px' }}>
-                      <h4 style={{ color: 'white', fontSize: '.85rem', fontWeight: 600, marginBottom: '3px' }}>{gene.name}</h4>
+                      <h4 style={{ color: 'white', fontSize: '.85rem', fontWeight: 600, marginBottom: '3px' }}>
+                        {gene.href ? (
+                          <Link href={gene.href} style={{ color: 'white', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                            {gene.name}
+                          </Link>
+                        ) : (
+                          gene.name
+                        )}
+                      </h4>
                       <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '.8rem', lineHeight: '1.4rem' }}>{gene.description}</p>
                     </div>
                   ))}

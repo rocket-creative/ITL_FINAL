@@ -721,6 +721,10 @@ Cohorts, backgrounds and breeding
 - Pmaip1 (PMAIP1): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pmaip1/
 - Pml (PML): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pml/
 - Pms2 (PMS2): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pms2/
+- Pnpla2 (PNPLA2, ATGL): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pnpla2/
+- Pnpla3 (PNPLA3, adiponutrin): knockout, conditional knockout, knockin, humanized, and transgenic generation. Humanized hPNPLA3 and hPNPLA3 I148M lines are in stock. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pnpla3/
+- Pnpla7 (PNPLA7): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pnpla7/
+- Pnpla8 (PNPLA8): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pnpla8/
 - Pparg (PPARG): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Pparg/
 - Ppargc1a (PPARGC1A): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Ppargc1a/
 - Prkaa1 (PRKAA1): knockout, conditional knockout, knockin, humanized, and transgenic generation. Hub: https://www.genetargeting.com/all-catalog-mouse-models/gene/Prkaa1/
