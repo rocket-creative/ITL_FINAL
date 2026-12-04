@@ -18,6 +18,7 @@ import { beyondReplacementNamsArticleBody } from './_labSignalsBeyondReplacement
 import { geneTherapyMatchModelMechanismArticleBody } from './_labSignalsGeneTherapyMatchModelMechanismArticle';
 import { infertilityReproductiveDiseaseArticleBody } from './_labSignalsInfertilityReproductiveDiseaseArticle';
 import { optogeneticsChemogeneticsArticleBody } from './_labSignalsOptogeneticsChemogeneticsArticle';
+import { fibrosisOnePathwayManyOrgansArticleBody } from './_labSignalsFibrosisOnePathwayManyOrgansArticle';
 
 export interface NewsletterArticle {
   id: string;
@@ -1203,6 +1204,21 @@ export const newsletterArticles: NewsletterArticle[] = [
     relatedPage: "/neuroscience-mouse-models",
     body: optogeneticsChemogeneticsArticleBody,
     publishedAt: "2026-11-04",
+  },
+  {
+    id: "one-pathway-many-organs-mouse-models-unraveling-the-biology-of-fibrosis",
+    slug: "one-pathway-many-organs-mouse-models-unraveling-the-biology-of-fibrosis",
+    title: "One Pathway, Many Organs: Mouse Models Unraveling the Biology of Fibrosis",
+    subtitle: "TGF-β across the kidney, lung, liver, and heart",
+    description:
+      "Recent mouse studies across the kidney, lung, liver, and heart show how inducible alleles, lineage tracing, and conditional deletion test different parts of the fibrotic response.",
+    category: "Technical Guide",
+    relatedPage: "/custom-mouse-models",
+    body: fibrosisOnePathwayManyOrgansArticleBody,
+    // Flodesk release date, moved from 12/2. Until this date the page stays
+    // staged: blurred, noindex, off the index and RSS, and reachable in full
+    // only via ?preview=itl-team-preview.
+    publishedAt: "2026-12-08",
   },
 ];
 
