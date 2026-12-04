@@ -1,0 +1,164 @@
+[
+  {
+    "symbol": "Pnpla2",
+    "h1": "PNPLA2 Mouse Models",
+    "fields": [
+      { "label": "Mouse symbol", "value": "Pnpla2" },
+      { "label": "Human ortholog", "value": "PNPLA2" },
+      { "label": "Aliases", "value": "ATGL, desnutrin, TTS-2.2, iPLA2zeta" },
+      { "label": "Protein class", "value": "Patatin-domain triacylglycerol lipase" },
+      { "label": "Location (human)", "value": "11p15.5" },
+      { "label": "Mouse gene (MGI)", "value": "MGI:1914103" },
+      { "label": "Human gene", "value": "HGNC:30802 · NCBI Gene 57104" }
+    ],
+    "why": [
+      "Pnpla2 is the mouse ortholog of human PNPLA2 and encodes adipose triglyceride lipase (ATGL, desnutrin), a patatin-domain enzyme that catalyzes the first step of triacylglycerol hydrolysis at the lipid droplet. ATGL activity is strongly increased by the co-activator CGI-58 (ABHD5), and that co-activation is defective in Chanarin-Dorfman syndrome.",
+      "Mice lacking ATGL show defective lipolysis, triacylglycerol accumulation across tissues and a severe cardiac phenotype; the cardiac mitochondrial defect in those animals has been linked to reduced PPAR-alpha and PGC-1 signaling. In people, PNPLA2 mutations cause neutral lipid storage disease with myopathy, and PNPLA2 variants have been reported in a small subset of triglyceride deposit cardiomyovasculopathy cases. Reported phenotypes depend on mutation class, because some disease alleles leave the patatin active site intact and disrupt lipid droplet binding instead, so the global null is not a direct counterpart of the human disease."
+    ],
+    "applications": [
+      "The global knockout has been used to establish that ATGL initiates triacylglycerol hydrolysis in adipose tissue and to study the consequences of unopposed lipid storage in heart and other tissues. Work on the CGI-58 co-activator has been used to study how ATGL is regulated and why that regulation fails in Chanarin-Dorfman syndrome.",
+      "Because human myopathy alleles differ in whether they remove catalytic activity or lipid droplet binding, published studies of this gene report phenotypes by mutation class rather than as a single loss-of-function readout."
+    ],
+    "optionsIntro": "Engineered to your specifications, with molecular validation of the targeted allele and germline transmission guaranteed.",
+    "options": [
+      "Conventional knockout",
+      "Conditional knockout",
+      "Point mutation / knockin",
+      "Reporter knockin",
+      "Humanized",
+      "Targeted transgenic"
+    ],
+    "sources": [
+      "Mori H et al. Triglyceride deposit cardiomyovasculopathy: A new class of cardiovascular disease. J Cardiol. 2026. doi:10.1016/j.jjcc.2026.04.003",
+      "Dubey A et al. Patatin-domain-containing (phospho)lipases under control: Mammalian co-regulators and pathogenic activation mechanisms. FEBS Open Bio. 2026. doi:10.1002/2211-5463.70201",
+      "Haemmerle G et al. ATGL-mediated fat catabolism regulates cardiac mitochondrial function via PPAR-alpha and PGC-1. Nat Med. 2011. doi:10.1038/nm.2439",
+      "Fischer J et al. The gene encoding adipose triglyceride lipase (PNPLA2) is mutated in neutral lipid storage disease with myopathy. Nat Genet. 2007. doi:10.1038/ng1951",
+      "Haemmerle G et al. Defective lipolysis and altered energy metabolism in mice lacking adipose triglyceride lipase. Science. 2006. doi:10.1126/science.1123965",
+      "Lass A et al. Adipose triglyceride lipase-mediated lipolysis of cellular fat stores is activated by CGI-58 and defective in Chanarin-Dorfman Syndrome. Cell Metab. 2006. doi:10.1016/j.cmet.2006.03.005",
+      "Zimmermann R et al. Fat mobilization in adipose tissue is promoted by adipose triglyceride lipase. Science. 2004. doi:10.1126/science.1100747"
+    ],
+    "reviewed": "Last reviewed: December 4, 2026 · Reviewed by: Paul Sheiffele",
+    "relatedLine": "Related gene targets: Pnpla3 · Pnpla8 · Abhd5 · Plin1"
+  },
+  {
+    "symbol": "Pnpla3",
+    "h1": "PNPLA3 Mouse Models",
+    "fields": [
+      { "label": "Mouse symbol", "value": "Pnpla3" },
+      { "label": "Human ortholog", "value": "PNPLA3" },
+      { "label": "Aliases", "value": "adiponutrin, ADPN, iPLA2epsilon" },
+      { "label": "Protein class", "value": "Patatin-domain lipid droplet lipase and acyltransferase" },
+      { "label": "Location (human)", "value": "22q13.31" },
+      { "label": "Mouse gene (MGI)", "value": "MGI:2151796" },
+      { "label": "Human gene", "value": "HGNC:18590 · NCBI Gene 80339" }
+    ],
+    "why": [
+      "Pnpla3 is the mouse ortholog of human PNPLA3 and encodes adiponutrin, a patatin-domain lipid droplet protein of liver and adipose tissue. The I148M variant (rs738409) is the strongest common genetic association reported for steatotic liver disease in people, across steatosis, steatohepatitis, fibrosis, cirrhosis and hepatocellular carcinoma.",
+      "How I148M acts is still debated. PNPLA3 has triacylglycerol lipase activity and has been reported to mobilize polyunsaturated fatty acids for secretion of large VLDL, which is consistent with reduced function; separate work shows the variant protein accumulates on lipid droplets, which is consistent with a harmful gain of function. Mouse genetics constrains both readings: knockout mice do not develop fatty liver, overexpressing the wild-type protein does not raise liver fat, and I148M knockin mice accumulate PNPLA3 on droplets and become steatotic only on a lipogenic diet. Species differences in PNPLA3 expression limit how far mouse results carry to patients."
+    ],
+    "applications": [
+      "I148M knockin mice have been used to test diet-by-genotype interaction: liver fat is normal on chow and roughly two to three fold higher on a high sucrose diet, without a reported change in glucose handling. Knockout and wild-type overexpression lines are the comparisons that constrained the simple loss-of-function and dosage explanations, and a catalytically inactive S47A knockin behaved like I148M in published work.",
+      "Humanized lines in which the human gene replaces the mouse counterpart, with or without the I148M substitution, are used where the human protein itself is the object of study."
+    ],
+    "optionsIntro": "Engineered to your specifications, with molecular validation of the targeted allele and germline transmission guaranteed.",
+    "options": [
+      "Conventional knockout",
+      "Conditional knockout",
+      "Point mutation / knockin",
+      "Reporter knockin",
+      "Humanized",
+      "Targeted transgenic"
+    ],
+    "sources": [
+      "Romeo S, Valenti L. Fifteen years of PNPLA3: Transforming hepatology through human genetics. Liver Int. 2025. doi:10.1111/liv.70240",
+      "Ramandi A et al. Experimental models to investigate PNPLA3 in liver steatosis. Liver Int. 2025. doi:10.1111/liv.70091",
+      "Johnson SM et al. PNPLA3 is a triglyceride lipase that mobilizes polyunsaturated fatty acids to facilitate hepatic secretion of large-sized very low-density lipoprotein. Nat Commun. 2024. doi:10.1038/s41467-024-49224-x",
+      "BasuRay S et al. Accumulation of PNPLA3 on lipid droplets is the basis of associated hepatic steatosis. Proc Natl Acad Sci U S A. 2019. doi:10.1073/pnas.1901974116",
+      "Smagris E et al. Pnpla3 I148M knockin mice accumulate PNPLA3 on lipid droplets and develop hepatic steatosis. Hepatology. 2015. doi:10.1002/hep.27242",
+      "Basantani MK et al. Pnpla3/Adiponutrin deficiency in mice does not contribute to fatty liver disease or metabolic syndrome. J Lipid Res. 2011. doi:10.1194/jlr.M011205",
+      "Romeo S et al. Genetic variation in PNPLA3 confers susceptibility to nonalcoholic fatty liver disease. Nat Genet. 2008. doi:10.1038/ng.257"
+    ],
+    "reviewed": "Last reviewed: December 4, 2026 · Reviewed by: Paul Sheiffele",
+    "relatedLine": "Related gene targets: Pnpla2 · Pnpla8 · Tm6sf2 · Mboat7"
+  },
+  {
+    "symbol": "Pnpla7",
+    "h1": "PNPLA7 Mouse Models",
+    "fields": [
+      { "label": "Mouse symbol", "value": "Pnpla7" },
+      { "label": "Human ortholog", "value": "PNPLA7" },
+      { "label": "Aliases", "value": "NRE, NTE-R1, NTEL1, C9orf111" },
+      { "label": "Protein class", "value": "Patatin-domain lysophospholipase" },
+      { "label": "Location (human)", "value": "9q34.3" },
+      { "label": "Mouse gene (MGI)", "value": "MGI:2385325" },
+      { "label": "Human gene", "value": "HGNC:24768 · NCBI Gene 375775" }
+    ],
+    "why": [
+      "Pnpla7 is the mouse ortholog of human PNPLA7, also called NTE-related esterase (NRE). It is an insulin-regulated enzyme of the endoplasmic reticulum and lipid droplet that hydrolyzes lysophosphatidylcholine. PNPLA7 acts downstream of PNPLA8 in phosphatidylcholine catabolism: PNPLA8 removes an acyl chain from the diacyl phospholipid and PNPLA7 acts on the resulting lysophospholipid, so the two are not interchangeable.",
+      "Mouse work places PNPLA7 in choline supply and tissue homeostasis. Hepatic phosphatidylcholine catabolism driven by PNPLA7 and PNPLA8 has been shown to supply endogenous choline that replenishes the methionine cycle with methyl groups, and loss of PNPLA7 has been reported to disturb skeletal muscle homeostasis and, in adipose tissue, to affect Parkin-dependent mitophagy and browning. Published reports disagree on the direction of the liver lipid effect, so no direction is stated here. No human disease is established for PNPLA7: the pathogenic 9q34.3 deletions that include this gene cause Kleefstra syndrome through EHMT1, and PNPLA7 lies inside the deleted interval."
+    ],
+    "applications": [
+      "Knockout mice have been used in liver, skeletal muscle and adipose tissue to ask what PNPLA7 contributes to phosphatidylcholine turnover, choline supply and mitochondrial handling in each of those tissues separately. Because the reported liver phenotypes conflict, studies of this gene report results by tissue and diet rather than as one whole-body phenotype.",
+      "Conditional alleles are used where constitutive loss would confound a tissue-restricted question, and knockin alleles where the catalytic residue rather than the whole protein is the variable under test."
+    ],
+    "optionsIntro": "Engineered to your specifications, with molecular validation of the targeted allele and germline transmission guaranteed.",
+    "options": [
+      "Conventional knockout",
+      "Conditional knockout",
+      "Point mutation / knockin",
+      "Reporter knockin",
+      "Humanized",
+      "Targeted transgenic"
+    ],
+    "sources": [
+      "Matsumoto N et al. Lysophospholipase PNPLA7 is a critical checkpoint of phosphatidylcholine catabolism and turnover for skeletal muscle homeostasis. Cell Rep. 2026. doi:10.1016/j.celrep.2026.118003",
+      "Ji Y et al. PNPLA7 mediates Parkin-mitochondrial recruitment in adipose tissue for mitophagy and inhibits browning. Nat Commun. 2025. doi:10.1038/s41467-025-61904-w",
+      "Hirabayashi T et al. Hepatic phosphatidylcholine catabolism driven by PNPLA7 and PNPLA8 supplies endogenous choline to replenish the methionine cycle with methyl groups. Cell Rep. 2023. doi:10.1016/j.celrep.2022.111940",
+      "Wang Y et al. The patatin-like phospholipase domain containing protein 7 facilitates VLDL secretion by modulating ApoE stability. Hepatology. 2020. doi:10.1002/hep.31161",
+      "Heier C et al. The phospholipase PNPLA7 functions as a lysophosphatidylcholine hydrolase and interacts with lipid droplets through its catalytic domain. J Biol Chem. 2017. doi:10.1074/jbc.M117.792978",
+      "Kienesberger PC et al. Identification of an insulin-regulated lysophospholipase with homology to neuropathy target esterase. J Biol Chem. 2008. doi:10.1074/jbc.M709598200"
+    ],
+    "reviewed": "Last reviewed: December 4, 2026 · Reviewed by: Paul Sheiffele",
+    "relatedLine": "Related gene targets: Pnpla8 · Pnpla2 · Pnpla3 · Pnpla6"
+  },
+  {
+    "symbol": "Pnpla8",
+    "h1": "PNPLA8 Mouse Models",
+    "fields": [
+      { "label": "Mouse symbol", "value": "Pnpla8" },
+      { "label": "Human ortholog", "value": "PNPLA8" },
+      { "label": "Aliases", "value": "iPLA2gamma, IPLA2G, IPLA2-2" },
+      { "label": "Protein class", "value": "Patatin-domain calcium-independent phospholipase A2" },
+      { "label": "Location (human)", "value": "7q31.1" },
+      { "label": "Mouse gene (MGI)", "value": "MGI:1914702" },
+      { "label": "Human gene", "value": "HGNC:28900 · NCBI Gene 50640" }
+    ],
+    "why": [
+      "Pnpla8 is the mouse ortholog of human PNPLA8 and encodes calcium-independent phospholipase A2 gamma (iPLA2 gamma), an A2-type phospholipase of mitochondrial and peroxisomal membranes. It removes acyl chains from diacyl phospholipids, which is what distinguishes it from PNPLA7; the two act in sequence in phosphatidylcholine catabolism rather than doing the same job.",
+      "PNPLA8 is the gene in this family with the clearest established human disease. Loss-of-function variants in human PNPLA8 recapitulate the mitochondriopathy of the homologous null mouse, and biallelic null variants have been reported to cause microcephaly by reducing the number of basal radial glia. In mice, germline ablation alters mitochondrial lipid metabolism and produces a deficient bioenergetic phenotype, while skeletal-muscle-restricted deletion causes mitochondrial dysfunction, muscle atrophy and changes in whole-body energy metabolism. Reported effects depend on the tissue and on the metabolic stress applied."
+    ],
+    "applications": [
+      "The germline knockout established that loss of iPLA2 gamma alters mitochondrial phospholipid metabolism and bioenergetic function, and the human loss-of-function syndrome described later was reported as recapitulating that mouse phenotype. Skeletal-muscle-restricted deletion has been used to separate the muscle contribution from whole-body energy metabolism.",
+      "Conditional alleles are used where the published phenotype depends on which tissue carries the deletion and on the challenge applied, since protection in one metabolic setting and bioenergetic failure in another have both been reported."
+    ],
+    "optionsIntro": "Engineered to your specifications, with molecular validation of the targeted allele and germline transmission guaranteed.",
+    "options": [
+      "Conventional knockout",
+      "Conditional knockout",
+      "Point mutation / knockin",
+      "Reporter knockin",
+      "Humanized",
+      "Targeted transgenic"
+    ],
+    "sources": [
+      "Nakamura Y et al. Biallelic null variants in PNPLA8 cause microcephaly by reducing the number of basal radial glia. Brain. 2024. doi:10.1093/brain/awae185",
+      "Moon SH et al. Genetic deletion of skeletal muscle iPLA2 gamma results in mitochondrial dysfunction, muscle atrophy and alterations in whole-body energy metabolism. iScience. 2023. doi:10.1016/j.isci.2023.106895",
+      "Hirabayashi T et al. Hepatic phosphatidylcholine catabolism driven by PNPLA7 and PNPLA8 supplies endogenous choline to replenish the methionine cycle with methyl groups. Cell Rep. 2023. doi:10.1016/j.celrep.2022.111940",
+      "Saunders CJ et al. Loss of function variants in human PNPLA8 encoding calcium-independent phospholipase A2 gamma recapitulate the mitochondriopathy of the homologous null mouse. Hum Mutat. 2015. doi:10.1002/humu.22743",
+      "Mancuso DJ et al. Genetic ablation of calcium-independent phospholipase A2 gamma leads to alterations in mitochondrial lipid metabolism and function resulting in a deficient mitochondrial bioenergetic phenotype. J Biol Chem. 2007. doi:10.1074/jbc.M707795200",
+      "Mancuso DJ, Jenkins CM, Gross RW. The genomic organization, complete mRNA sequence, cloning, and expression of a novel human intracellular membrane-associated calcium-independent phospholipase A2. J Biol Chem. 2000. doi:10.1074/jbc.275.14.9937"
+    ],
+    "reviewed": "Last reviewed: December 4, 2026 · Reviewed by: Paul Sheiffele",
+    "relatedLine": "Related gene targets: Pnpla7 · Pnpla2 · Pnpla3 · Pla2g6"
+  }
+]

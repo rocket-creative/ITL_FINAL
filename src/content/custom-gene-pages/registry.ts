@@ -9,6 +9,7 @@ import { BATCH7_GENE_PAGES } from './batch7';
 import { BATCH8_GENE_PAGES } from './batch8';
 import { BATCH9_GENE_PAGES } from './batch9';
 import { BATCH10_GENE_PAGES } from './batch10';
+import { BATCH11_GENE_PAGES } from './batch11';
 import type { CustomGenePageData } from './types';
 
 const INDEX_PATH = '/custom-mouse-models/gene';
@@ -24,6 +25,7 @@ const CUSTOM_GENE_PAGES: CustomGenePageData[] = [
   ...BATCH8_GENE_PAGES,
   ...BATCH9_GENE_PAGES,
   ...BATCH10_GENE_PAGES,
+  ...BATCH11_GENE_PAGES,
 ];
 
 const byExact = new Map(CUSTOM_GENE_PAGES.map((page) => [page.symbol, page]));
