@@ -373,6 +373,12 @@ export default function LabSignalsArticleClient({
           padding-left: 1.8em;
           color: ${BRAND.textGray};
         }
+        .lab-signals-article ul {
+          list-style-type: disc;
+        }
+        .lab-signals-article ol {
+          list-style-type: decimal;
+        }
         .lab-signals-article li { 
           margin-bottom: 0.7em;
           line-height: 1.9;
