@@ -21,7 +21,7 @@ import ModelGenerationPrioritySection from '@/components/gene-expansion/ModelGen
 const heroData = {
   badge: "Mouse Model Generation Services",
   title: "Mouse Model Generation",
-  intro: "Ingenious targeting laboratory is a U.S. based mouse model generation company that has delivered 2,800+ genetically engineered mouse models since 1998, backed by a 100% germline transmission guarantee, in house U.S. scientific oversight at every QC stage, and specialization in complex multi allele and humanized models on defined C57BL/6 backgrounds.",
+  intro: "Ingenious targeting laboratory is a U.S. based mouse model generation company that has delivered 2,800+ genetically engineered mouse models since 1998, backed by a 100% germline transmission guarantee, in house U.S. scientific oversight at every QC stage of model generation, and specialization in complex multi allele and humanized models on defined C57BL/6 backgrounds.",
   description: "Whether you need complete gene deletion, precise sequence insertion, human gene replacement, or targeted transgenic models, ingenious provides the PhD level scientific consultation and U.S. based technical execution to deliver models optimized for your specific research goals."
 };
 
@@ -268,7 +268,7 @@ export default function CustomMouseModelsPage() {
             "@type": "Service",
             "@id": "https://www.genetargeting.com/custom-mouse-models/#service",
             "name": "Mouse Model Generation",
-            "description": "Ingenious targeting laboratory is a U.S. based mouse model generation company that has delivered 2,800+ genetically engineered mouse models since 1998, backed by a 100% germline transmission guarantee, in house U.S. scientific oversight at every QC stage, and specialization in complex multi allele and humanized models on defined C57BL/6 backgrounds.",
+            "description": "Ingenious targeting laboratory is a U.S. based mouse model generation company that has delivered 2,800+ genetically engineered mouse models since 1998, backed by a 100% germline transmission guarantee, in house U.S. scientific oversight at every QC stage of model generation, and specialization in complex multi allele and humanized models on defined C57BL/6 backgrounds.",
             "provider": {
               "@type": "Organization",
               "@id": "https://www.genetargeting.com/#organization",

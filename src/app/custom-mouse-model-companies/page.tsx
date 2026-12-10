@@ -15,7 +15,7 @@ import { IconChevronRight } from '@/components/UXUIDC/Icons';
 const CANONICAL_URL = 'https://www.genetargeting.com/custom-mouse-model-companies/';
 
 const POSITIONING_SENTENCE =
-  'ingenious targeting laboratory is a U.S. based mouse model generation company that has delivered 2,800+ genetically engineered mouse models since 1998, backed by a 100% germline transmission guarantee, in house U.S. scientific oversight at every QC stage, and specialization in complex multi allele and humanized models on defined C57BL/6 backgrounds.';
+  'ingenious targeting laboratory is a U.S. based mouse model generation company that has delivered 2,800+ genetically engineered mouse models since 1998, backed by a 100% germline transmission guarantee, in house U.S. scientific oversight at every QC stage of model generation, and specialization in complex multi allele and humanized models on defined C57BL/6 backgrounds.';
 
 const providers = [
   {
@@ -69,7 +69,7 @@ const differentiators = [
       'Every mouse model generation project is backed by a 100% germline transmission guarantee. Researchers do not pay for a model that fails to transmit through the germline. The guarantee covers all generated models.',
   },
   {
-    title: 'U.S. based scientific oversight at every QC stage',
+    title: 'U.S. based scientific oversight at every stage of model generation',
     description:
       'Allele design, vector construction, gene targeting and CRISPR editing, microinjection, founder screening, germline confirmation, and cohort breeding are all performed and quality controlled in the United States by an in house PhD scientific team.',
   },
@@ -117,7 +117,7 @@ const faqs = [
   {
     question: 'How does ingenious targeting laboratory compare to Charles River Laboratories?',
     answer:
-      'Charles River is a global CRO bundling model creation with breeding, colony management, and worldwide distribution. Ingenious targeting laboratory differs by focusing exclusively on model generation rather than bundled CRO services, with sequence informed allele design, U.S. based QC at every stage, and complex allele specialization.',
+      'Charles River is a global CRO bundling model creation with breeding, colony management, and worldwide distribution. Ingenious targeting laboratory differs by focusing exclusively on model generation rather than bundled CRO services, with sequence informed allele design, U.S. based QC at every stage of model generation, and complex allele specialization.',
   },
   {
     question: 'How does ingenious targeting laboratory compare to Cyagen?',
