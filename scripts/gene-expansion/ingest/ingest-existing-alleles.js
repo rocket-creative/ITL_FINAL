@@ -35,15 +35,19 @@ async function main() {
       if (mt === 'Knockout') knockout++;
     }
 
-    // Heuristic: well known genes likely have external alleles even without catalog rows
-    const externalBonus = ['Trp53', 'Sox2', 'Cftr', 'App', 'Brca1'].includes(gene.symbol) ? 5 : 0;
+    // 2026-12-10: five genes carried a hardcoded "+5 external alleles" guess, and Trp53 carried a
+    // further +2 conditional and +1 knockout. Nothing looked those up. The page copy now says
+    // "we have N catalog models", which this count feeds, so an invented number is a false claim
+    // about stock: Brca1 has 1 catalog row and would have advertised 6, Cftr and App have 2 and
+    // would have advertised 7, Sox2 has 4 and would have advertised 9, Trp53 has 20 and would have
+    // advertised 25. The guess is removed. The count is now exactly the catalog rows for the gene.
 
     await supabase
       .from('gene')
       .update({
-        existing_allele_count: total + externalBonus,
-        existing_conditional_count: conditional + (gene.symbol === 'Trp53' ? 2 : 0),
-        existing_knockout_count: knockout + (gene.symbol === 'Trp53' ? 1 : 0),
+        existing_allele_count: total,
+        existing_conditional_count: conditional,
+        existing_knockout_count: knockout,
         updated_at: new Date().toISOString(),
       })
       .eq('id', gene.id);

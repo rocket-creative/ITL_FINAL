@@ -38,21 +38,27 @@ function alleleGap(gene: GeneRow): string {
   const ko = gene.existing_knockout_count;
 
   if (total === 0) {
-    return `No published alleles are indexed for ${gene.symbol} in the sources we track. Ingenious targeting laboratory designs the first targeted line to your specification, with homologous recombination targeting and pre germline characterization.`;
+    return `There is no ${gene.symbol} model in our catalog yet. Ingenious targeting laboratory designs the first targeted line to your specification, with homologous recombination targeting and pre germline characterization.`;
   }
 
-  // Kristen Coughlin, 2026-12-02, on the live Trex1 humanized page: the old sentence read
-  // "3 existing alleles are indexed for Trex1, including 1 conditional, including 1 knockout",
-  // which left the third allele unnamed and invited a reader to assume it was humanized. Every
-  // allele in the count is now accounted for, the count is named as the published landscape
-  // rather than as stock we hold, and anyone who needs the list is pointed at us for it.
+  // What this count is, because the copy got it wrong twice. `existing_allele_count` is set by
+  // scripts/gene-expansion/ingest/ingest-existing-alleles.js, which counts rows in catalog_models
+  // for the gene. It is our own catalog, not the published literature.
+  //
+  // Kristen Coughlin, 2026-12-02: the old sentence read "3 existing alleles are indexed for Trex1,
+  // including 1 conditional, including 1 knockout", which left the third allele unnamed and
+  // invited a reader to assume it was humanized.
+  //
+  // 2026-12-10, George Stoff: "3 published alleles are indexed for" is AI speak, and it should say
+  // we have 3 catalog models. He is right on both counts, and the sourcing claim was false as
+  // well: calling our own catalog the published literature overstated where the number came from.
   const named: string[] = [];
-  if (cond > 0) named.push(`${cond} conditional`);
+  if (cond > 0) named.push(`${cond} conditional knockout`);
   if (ko > 0) named.push(`${ko} knockout`);
   const other = Math.max(0, total - cond - ko);
   if (other > 0) named.push(`${other} other`);
   const breakdown = named.length ? `: ${named.join(', ')}.` : '.';
-  return `${total} published allele${total === 1 ? '' : 's'} are indexed for ${gene.symbol}${breakdown} These come from the literature, not from stock we hold. Ask us for the full list. Where the published set lacks the modification you need, ingenious targeting laboratory builds that allele with documented germline transmission.`;
+  return `We have ${total} ${gene.symbol} catalog model${total === 1 ? '' : 's'}${breakdown} Ask us for the list. If the allele you need is not one of them, ingenious targeting laboratory builds it to your specification with documented germline transmission.`;
 }
 
 function modificationRationale(modelType: ModelTypeRow): string {
