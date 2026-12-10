@@ -189,18 +189,16 @@ export function buildDirectAnswer(props: GeneHubAiAnswerBlockProps): string {
 
   if (catalogCount > 0) {
     return (
-      `ingenious targeting laboratory offers ${catalogCount} distinct ${entityLabel} catalog mouse ` +
-      `model${catalogCount === 1 ? '' : 's'}${familyBit}, featuring ${featuring}. ` +
-      `Researchers can order pre-developed catalog lines or request a custom mouse model, including ` +
-      `humanized, knockin, and transgenic variations with verified germline transmission.`
+      `We have ${catalogCount} ${entityLabel} mouse model${catalogCount === 1 ? '' : 's'} in the catalog${familyBit}, ` +
+      `covering ${featuring}. Each one is listed below with its catalog number and current status. You can ` +
+      `order a line as it stands, and anything we do not already have, we make.`
     );
   }
 
   return (
-    `No ${entityLabel} catalog inventory is listed yet${familyBit}. ` +
-    `ingenious targeting laboratory designs and generates knockout, conditional knockout, knockin, ` +
-    `humanized, and transgenic alleles to your specification, with quotes in about 24 hours and ` +
-    `verified germline transmission.`
+    `We have no ${entityLabel} mouse model in the catalog${familyBit}. We can make one. Knockout, ` +
+    `conditional knockout, knockin, humanized and transgenic alleles are all built to your ` +
+    `specification, the quote comes back in about 24 hours, and germline transmission is guaranteed.`
   );
 }
 
@@ -217,11 +215,11 @@ function FactTable({
   const availabilityCol =
     catalogCount > 0
       ? [
-          `${catalogCount} Ready Catalog Line${catalogCount === 1 ? '' : 's'}`,
-          'Custom Model Generation',
-          'Advanced Modifications',
+          `${catalogCount} in the catalog`,
+          'Anything else, we make it',
+          'Complex alleles included',
         ]
-      : ['Model Generation On Request', 'Advanced Allele Design', 'Catalog Expansion Available'];
+      : ['None in the catalog, we make it', 'Complex alleles included', 'New lines join the catalog'];
 
   const alleleCol = [cko, ko, advanced];
 
@@ -229,10 +227,10 @@ function FactTable({
   // beside "Model Generation On Request" reads as a model already made.
   const qcCol = [
     catalogCount > 0
-      ? 'Documented Germline Transmission'
-      : 'Germline Transmission On Completion',
-    'Strict United States QC Guidelines',
-    hasXenograft ? 'Xenograft Applicable Strains' : 'Cryo or Live Dispatch Options',
+      ? 'Germline transmission documented'
+      : 'Germline transmission documented when we deliver',
+    'United States QC throughout',
+    hasXenograft ? 'Strains that take xenografts' : 'Cryo or live animals, your choice',
   ];
 
   return (

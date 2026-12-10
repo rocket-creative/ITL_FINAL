@@ -29,22 +29,24 @@ export function buildGeneModDirectAnswer(props: GeneModAiAnswerLeadProps): strin
   const entity = entityLabel(geneSymbol, humanSymbol, commonName);
   const modLower = modLabel.toLowerCase();
 
+  // This paragraph answers the question in the H2 directly, because that is the question a
+  // researcher typed into Google. Say what we have. If we have none, say so in the first sentence
+  // rather than talking around it: Kristen Coughlin's 2026-12-02 note was that the page read as
+  // though the model already existed, and that is what sent a Cleveland Clinic request to a line
+  // we do not hold. George Stoff, 2026-12-10: the catalog is what we have to sell, and everything
+  // else we can make.
   if (!isBuildInquiry && catalogCount > 0) {
     return (
-      `ingenious targeting laboratory offers ${catalogCount} distinct ${entity} ${modLower} catalog mouse ` +
-      `model${catalogCount === 1 ? '' : 's'}. Researchers can order pre-developed catalog lines or request ` +
-      `a custom mouse model, including humanized, knockin, and transgenic variations with verified ` +
-      `germline transmission.`
+      `We have ${catalogCount} ${entity} ${modLower} mouse model${catalogCount === 1 ? '' : 's'} in the ` +
+      `catalog. You can order one as it stands, or we can make a version built to your specification. ` +
+      `Every model we make comes with a germline transmission guarantee and United States QC.`
     );
   }
 
-  // Kristen Coughlin, 2026-12-02: the quote turnaround and the germline transmission guarantee were
-  // one sentence, which read as though a finished model with documented germline transmission came
-  // back in 24 hours. Split, with her wording for the second half.
   return (
-    `ingenious targeting laboratory designs and generates ${entity} ${modLower} mouse models to your ` +
-    `specification. Quotes return in about 24 hours. Every model we build comes with guaranteed ` +
-    `germline transmission and strict United States QC guidelines.`
+    `We have no ${entity} ${modLower} mouse in the catalog. We can make one, built to your ` +
+    `specification, and the quote comes back in about 24 hours. Every model we make comes with a ` +
+    `germline transmission guarantee and United States QC.`
   );
 }
 
@@ -55,15 +57,15 @@ export default function GeneModAiAnswerLead(props: GeneModAiAnswerLeadProps) {
   const hasReadyStock = !isBuildInquiry && catalogCount > 0;
 
   const availability = hasReadyStock
-    ? `${catalogCount} Ready Catalog Line${catalogCount === 1 ? '' : 's'}`
-    : 'Model Generation On Request';
+    ? `${catalogCount} in the catalog`
+    : 'None in the catalog, we make it';
 
   // Kristen Coughlin, 2026-12-02: "Documented Germline Transmission" beside "Model Generation On
-  // Request" read as a model already made. It stays on a page with ready stock and becomes a
-  // promise about completion on a page where the model has yet to be built.
+  // Request" read as a model already made. On a page with nothing in stock it is a promise about
+  // the line we would build, so it says when the documentation arrives.
   const qcStandard = hasReadyStock
-    ? 'Documented Germline Transmission'
-    : 'Germline Transmission On Completion';
+    ? 'Germline transmission documented'
+    : 'Germline transmission documented when we deliver';
 
   return (
     <section
