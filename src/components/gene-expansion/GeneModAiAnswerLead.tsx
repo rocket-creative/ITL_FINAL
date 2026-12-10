@@ -38,10 +38,13 @@ export function buildGeneModDirectAnswer(props: GeneModAiAnswerLeadProps): strin
     );
   }
 
+  // Kristen Coughlin, 2026-12-02: the quote turnaround and the germline transmission guarantee were
+  // one sentence, which read as though a finished model with documented germline transmission came
+  // back in 24 hours. Split, with her wording for the second half.
   return (
     `ingenious targeting laboratory designs and generates ${entity} ${modLower} mouse models to your ` +
-    `specification. Quotes return in about 24 hours with documented germline transmission and strict ` +
-    `United States QC guidelines.`
+    `specification. Quotes return in about 24 hours. Every model we generate carries guaranteed ` +
+    `germline transmission and strict United States QC guidelines.`
   );
 }
 
@@ -49,10 +52,18 @@ export default function GeneModAiAnswerLead(props: GeneModAiAnswerLeadProps) {
   const { geneSymbol, modLabel, catalogCount, isBuildInquiry } = props;
   const answer = buildGeneModDirectAnswer(props);
 
-  const availability =
-    !isBuildInquiry && catalogCount > 0
-      ? `${catalogCount} Ready Catalog Line${catalogCount === 1 ? '' : 's'}`
-      : 'Model Generation On Request';
+  const hasReadyStock = !isBuildInquiry && catalogCount > 0;
+
+  const availability = hasReadyStock
+    ? `${catalogCount} Ready Catalog Line${catalogCount === 1 ? '' : 's'}`
+    : 'Model Generation On Request';
+
+  // Kristen Coughlin, 2026-12-02: "Documented Germline Transmission" beside "Model Generation On
+  // Request" read as a model already made. It stays on a page with ready stock and becomes a
+  // promise about completion on a page where the model has yet to be built.
+  const qcStandard = hasReadyStock
+    ? 'Documented Germline Transmission'
+    : 'Germline Transmission Documented On Completion';
 
   return (
     <section
@@ -92,7 +103,7 @@ export default function GeneModAiAnswerLead(props: GeneModAiAnswerLeadProps) {
             [
               ['Model Availability', availability],
               ['Allele Class Options', modLabel],
-              ['Quality Control Standards', 'Documented Germline Transmission'],
+              ['Quality Control Standards', qcStandard],
             ] as const
           ).map(([label, value]) => (
             <div key={label} style={{ background: '#fff', padding: '16px 18px' }}>

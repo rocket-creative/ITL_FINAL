@@ -41,11 +41,18 @@ function alleleGap(gene: GeneRow): string {
     return `No published alleles are indexed for ${gene.symbol} in the sources we track. Ingenious targeting laboratory designs the first targeted line to your specification, with homologous recombination targeting and pre germline characterization.`;
   }
 
-  const parts = [`${total} existing allele${total === 1 ? '' : 's'} are indexed for ${gene.symbol}`];
-  if (cond > 0) parts.push(`${cond} conditional`);
-  if (ko > 0) parts.push(`${ko} knockout`);
-  const summary = parts.join(', including ') + '.';
-  return `${summary} Where the published set lacks the modification you need, ingenious targeting laboratory builds that allele with documented germline transmission.`;
+  // Kristen Coughlin, 2026-12-02, on the live Trex1 humanized page: the old sentence read
+  // "3 existing alleles are indexed for Trex1, including 1 conditional, including 1 knockout",
+  // which left the third allele unnamed and invited a reader to assume it was humanized. Every
+  // allele in the count is now accounted for, the count is named as the published landscape
+  // rather than as stock we hold, and anyone who needs the list is pointed at us for it.
+  const named: string[] = [];
+  if (cond > 0) named.push(`${cond} conditional`);
+  if (ko > 0) named.push(`${ko} knockout`);
+  const other = Math.max(0, total - cond - ko);
+  if (other > 0) named.push(`${other} of another allele class`);
+  const breakdown = named.length ? `: ${named.join(', ')}.` : '.';
+  return `${total} published allele${total === 1 ? '' : 's'} are indexed for ${gene.symbol} in the sources we track${breakdown} That count describes the published landscape and not models held in stock. Ask us for the allele by allele list for this gene. Where the published set lacks the modification you need, ingenious targeting laboratory builds that allele with documented germline transmission.`;
 }
 
 function modificationRationale(modelType: ModelTypeRow): string {
@@ -57,16 +64,20 @@ function modificationRationale(modelType: ModelTypeRow): string {
     return `Knockout alleles remove or disrupt coding sequence using gene targeting. Critical exon selection and frame considerations are confirmed before microinjection so founders carry a defined null or hypomorphic allele.`;
   }
   if (slug === 'knockin' || slug === 'cdna-knockin' || slug === 'tag-knockin') {
-    return `Knockin alleles insert sequence at the endogenous locus under native regulation. Homologous recombination targeting confirms junction integrity and expression pattern before germline transmission, which keeps physiological control cleaner than random integration.`;
+    return `Knockin alleles insert sequence at the endogenous locus under native regulation. Homologous recombination targeting confirms junction integrity before germline transmission, which keeps physiological control cleaner than random integration.`;
   }
   if (slug === 'point-mutation') {
     return `Point mutation knockin recreates patient relevant nucleotide changes at the endogenous locus. Homology arms and silent restriction sites are engineered so the variant is expressed from the native promoter, with sequence confirmation before germline transmission.`;
   }
   if (slug === 'humanized') {
-    return `Humanization replaces mouse coding sequence with human ortholog sequence at the endogenous locus while keeping native regulatory context. Gene targeting documents junctions and expression before germline transmission.`;
+    // Kristen Coughlin, 2026-12-02: humanization can take more than one route, so the claim is now
+    // conditional and the cDNA alternative is named. "Documents junctions and expression before
+    // germline transmission" was factually wrong, in her words, because expression is not
+    // documented before germline transmission. That claim is removed here and everywhere else.
+    return `Humanization can include replacing the mouse coding sequence with human ortholog sequence at the endogenous locus while keeping native regulatory context. A cDNA approach can alternatively be used. Gene targeting will document junctions before germline transmission.`;
   }
   if (slug === 'reporter') {
-    return `Reporter alleles fuse a detectable marker to endogenous regulation so expression mirrors the native locus. Pre germline characterization confirms signal location before germline transmission.`;
+    return `Reporter alleles fuse a detectable marker to endogenous regulation so expression mirrors the native locus. Gene targeting will document junctions before germline transmission.`;
   }
   if (slug === 'overexpression') {
     return `Targeted overexpression places your transgene at a safe harbor or Rosa26 locus with defined copy number and expression control. That avoids random integration position effects caught during pre germline screening.`;
@@ -96,10 +107,16 @@ export function hasRealHumanOrtholog(gene: GeneRow): boolean {
 function typeSpecificNote(gene: GeneRow, modelType: ModelTypeRow): string {
   const slug = modelType.slug;
   if (slug === 'humanized' && hasRealHumanOrtholog(gene)) {
-    return `Human ortholog ${gene.human_ortholog_symbol} guides humanization design so human coding sequence replaces the mouse exons under endogenous control.`;
+    // Kristen Coughlin, 2026-12-02 and 2026-12-04: naming the ortholog is fine where the value is
+    // verified, but the old sentence asserted which part of the locus was replaced. She approved
+    // this wording instead, because the targeting design differs model by model.
+    return `Human ortholog ${gene.human_ortholog_symbol} guides humanization design. The mouse gene is replaced with the human gene at the endogenous locus. Contact us for the specific targeting design.`;
   }
   if (slug === 'humanized') {
-    return `Humanization replaces the mouse coding sequence with the human sequence at the endogenous locus, so expression stays under native regulatory control. We confirm the replacement boundaries and the human transcript before germline transmission.`;
+    // Her approved generic sentence, for genes where the human match is not one to one and for
+    // engineered loci such as Rosa26, H11 and TIGRE. The previous two sentence version claimed
+    // replacement boundaries and human transcript confirmation, which she marked redundant and cut.
+    return `The mouse gene is replaced with the human gene at the endogenous locus. Contact us for the specific targeting design.`;
   }
   if (slug === 'point-mutation' && (gene.clinvar_pathogenic_count > 0 || gene.omim_ids.length > 0)) {
     const omim = gene.omim_ids.length ? ` OMIM entries ${gene.omim_ids.slice(0, 3).join(', ')} inform variant choice.` : '';
@@ -142,7 +159,7 @@ export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow): PageCopy 
     modelType.slug === 'reporter'
       ? REPORTER_FLUOROPHORES.map((f) => ({
           title: `${gene.symbol} ${f.name} reporter`,
-          body: `${f.label} fused to ${gene.symbol} regulatory elements reports native expression. Ingenious targeting laboratory engineers the knockin and confirms pattern before germline transmission.`,
+          body: `${f.label} fused to ${gene.symbol} regulatory elements reports native expression. Ingenious targeting laboratory engineers the knockin and documents junctions before germline transmission.`,
         }))
       : undefined;
 

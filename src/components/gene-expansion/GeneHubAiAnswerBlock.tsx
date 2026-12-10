@@ -225,8 +225,12 @@ function FactTable({
 
   const alleleCol = [cko, ko, advanced];
 
+  // Kristen Coughlin, 2026-12-02: on a hub with no ready stock, "Documented Germline Transmission"
+  // beside "Model Generation On Request" reads as a model already made.
   const qcCol = [
-    'Documented Germline Transmission',
+    catalogCount > 0
+      ? 'Documented Germline Transmission'
+      : 'Germline Transmission Documented On Completion',
     'Strict United States QC Guidelines',
     hasXenograft ? 'Xenograft Applicable Strains' : 'Cryo or Live Dispatch Options',
   ];
