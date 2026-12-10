@@ -229,7 +229,9 @@ function FactTable({
     catalogCount > 0
       ? 'Germline transmission documented'
       : 'Germline transmission documented when we deliver',
-    'United States QC throughout',
+    // United States QC is a claim about a model we generate, never about a catalog line. A hub with
+    // stock on it says what the catalog line carries instead.
+    catalogCount > 0 ? 'Health records documented' : 'United States QC on models we make',
     hasXenograft ? 'Strains that take xenografts' : 'Cryo or live animals, your choice',
   ];
 

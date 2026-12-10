@@ -17,7 +17,7 @@ export function buildTierGeneModFaqs(params: {
   return [
     {
       question: `What ${gene} ${modLabel} mouse models are available?`,
-      answer: `If we hold ${gene} ${modLabel} lines, they are listed on this page with a catalog number and their current status, and we ship from what we have. If the line you need is not listed, we make it. Most requests are conditional knockout, knockout, humanized, knockin or transgenic. Either way you get documented germline transmission and United States QC.`,
+      answer: `If we hold ${gene} ${modLabel} lines, they are listed on this page with a catalog number and their current status, and we ship from what we have. If the line you need is not listed, we make it. Most requests are conditional knockout, knockout, humanized, knockin or transgenic. A catalog line comes with documented germline transmission and health records. A model we make for you goes through our United States QC as well.`,
     },
     {
       question: `Is ${gene} knockout embryonic lethal in mice?`,

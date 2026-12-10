@@ -35,18 +35,22 @@ export function buildGeneModDirectAnswer(props: GeneModAiAnswerLeadProps): strin
   // though the model already existed, and that is what sent a Cleveland Clinic request to a line
   // we do not hold. George Stoff, 2026-12-10: the catalog is what we have to sell, and everything
   // else we can make.
+  // QC wording is not interchangeable between the two branches, so do not merge them.
+  // United States QC is a claim about a model we generate. It must never be attached to a catalog
+  // line. What a catalog line carries is documented germline transmission and health records, so
+  // that is what the catalog branch says and all it says.
   if (!isBuildInquiry && catalogCount > 0) {
     return (
       `We have ${catalogCount} ${entity} ${modLower} mouse model${catalogCount === 1 ? '' : 's'} in the ` +
       `catalog. You can order one as it stands, or we can make a version built to your specification. ` +
-      `Every model we make comes with a germline transmission guarantee and United States QC.`
+      `Catalog lines come with documented germline transmission and documented health records.`
     );
   }
 
   return (
     `We have no ${entity} ${modLower} mouse in the catalog. We can make one, built to your ` +
-    `specification, and the quote comes back in about 24 hours. Every model we make comes with a ` +
-    `germline transmission guarantee and United States QC.`
+    `specification, and the quote comes back in about 24 hours. A model we make carries a germline ` +
+    `transmission guarantee and goes through our United States QC.`
   );
 }
 
