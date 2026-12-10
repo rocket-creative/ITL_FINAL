@@ -60,7 +60,10 @@ export const CUSTOM_MODEL_PANEL = {
   eyebrow: 'Model generation',
   headline: 'Need a knockout, knockin, or humanized line?',
   subline:
-    'The same U.S. scientific team designs and delivers your allele when it is not on the shelf. 2,800+ custom models generated since 1998. 100% germline transmission guarantee.',
+    // "The same U.S. scientific team" sat beside the catalog widget, where "the same" implied the
+    // claim reached across to the catalog side too. It is a claim about who builds a model we
+    // generate, so it now says so without borrowing continuity from the panel next to it.
+    'Our U.S. scientific team designs and delivers your allele when it is not on the shelf. 2,800+ custom models generated since 1998. 100% germline transmission guarantee.',
   bullets: [
     'Specialized conventional and conditional knockouts',
     'Knockins including point mutations, cDNA insertions, and epitope tags',
