@@ -173,10 +173,13 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
 
         <section style={{ background: '#f8f9fa', padding: '48px 20px' }}>
           <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0a253c', marginBottom: '20px' }}>FAQ</h2>
+            {/* Downgraded 2026-12-10: Google retired the FAQ rich result on 7 May 2026, so these
+                earn nothing in search. Kept as plain visible text, one heading level down, below
+                the content that does the work. */}
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0a253c', marginBottom: '20px' }}>Common questions</h3>
             {faqs.map((f) => (
               <div key={f.question} style={{ marginBottom: '20px' }}>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0a253c' }}>{f.question}</h3>
+                <h4 style={{ fontSize: '.98rem', fontWeight: 700, color: '#0a253c' }}>{f.question}</h4>
                 <p style={{ color: '#444', lineHeight: 1.75 }}>{f.answer}</p>
               </div>
             ))}

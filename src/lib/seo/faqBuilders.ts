@@ -20,10 +20,6 @@ export function buildTierGeneModFaqs(params: {
       answer: `If we hold ${gene} ${modLabel} lines, they are listed on this page with a catalog number and their current status, and we ship from what we have. If the line you need is not listed, we make it. Most requests are conditional knockout, knockout, humanized, knockin or transgenic. A catalog line comes with documented germline transmission and health records. A model we make for you goes through our United States QC as well.`,
     },
     {
-      question: `Is ${gene} knockout embryonic lethal in mice?`,
-      answer: `It depends on the strain background and on the allele. Some ${gene} knockouts are viable. Others only work as a conditional allele, or on a mixed background. We read the published work and our own records for this gene and tell you whether to go floxed or null before you commit to anything.`,
-    },
-    {
       question: `Which Cre driver is best for ${ctx}experiments?`,
       answer: `It comes down to when the driver switches on, how completely it recombines, and how much it leaks where you do not want it. We take your organ and cell type and come back with a short list of Cre lines that have been used for it, then work through the reporter crosses and controls with you. ${tissueOrDriver ? `You are asking about ${tissueOrDriver.replace(/-/g, ' ')}, so that is where we start.` : 'We lean towards drivers other labs have already published in your tissue.'}`,
     },

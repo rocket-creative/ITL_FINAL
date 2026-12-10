@@ -9,6 +9,7 @@ export interface PageCopy {
   h1: string;
   heroIntro: string;
   geneFraming: string;
+  /** No longer a viability claim: see designNote. Kept in the shape so callers do not change. */
   viabilityNote: string;
   alleleGap: string;
   modificationRationale: string;
@@ -19,17 +20,20 @@ export interface PageCopy {
   reporterSections?: Array<{ title: string; body: string }>;
 }
 
-function viabilityNote(gene: GeneRow): string {
-  switch (gene.impc_viability) {
-    case 'lethal':
-      return `IMPC data show that mice with no working copy of ${gene.symbol} die before birth. A floxed allele gets around that: you delete the gene later, in the tissue you care about, instead of losing the line.`;
-    case 'subviable':
-      return `IMPC data show that mice with no working copy of ${gene.symbol} survive poorly. A conditional or inducible design lets you take the gene out after the animal has developed.`;
-    case 'viable':
-      return `Published data show that mice with no working copy of ${gene.symbol} are viable, so a straight knockout and a conditional allele are both open to you.`;
-    default:
-      return `${gene.symbol} has been studied in mice for years. We design the allele around your readout and around what the published work already shows.`;
-  }
+/**
+ * George Stoff, 2026-12-10: no claims about viability, ever.
+ *
+ * This used to turn gene.impc_viability into a sentence on the page, so a database value became a
+ * scientific claim about a specific gene on thousands of pages at once, with nobody checking any of
+ * them. Whether a given knockout survives depends on the allele, the strain background and the
+ * study, it is the kind of claim a researcher will hold us to, and no automated copy should make it.
+ *
+ * The slot is kept and filled with a design sentence that makes no claim about the animals, so the
+ * paragraph flow of the page does not change. gene.impc_viability still feeds the internal gates in
+ * gates.ts, which decide whether a page is worth building. It no longer reaches the page.
+ */
+function designNote(gene: GeneRow): string {
+  return `${gene.symbol} has been studied in mice for years. We design the allele around your readout and around what the published work already shows, and we go through that with you before anything is built.`;
 }
 
 function alleleGap(gene: GeneRow): string {
@@ -146,7 +150,7 @@ export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow): PageCopy 
   // 2026-12-10, George Stoff: the catalog is the thing worth selling, because we know exactly what
   // is in it. So the page opens by saying what we have and what we would make, in that order.
   const geneFraming = `This page is about ${gene.symbol}${gene.name ? ` (${gene.name})` : ''} ${modelType.display_name.toLowerCase()} mice. It tells you what we already hold in the catalog, and what we would make for you if the line you need is not there.`;
-  const viab = viabilityNote(gene);
+  const viab = designNote(gene);
   const gap = alleleGap(gene);
   const rationale = modificationRationale(modelType);
   const typeNote = typeSpecificNote(gene, modelType);
