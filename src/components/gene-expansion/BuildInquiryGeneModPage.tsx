@@ -40,12 +40,21 @@ export interface BuildInquiryGeneModPageProps {
 
 export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInquiryGeneModPageProps) {
   const { gene, modelType, page } = ctx;
-  const copy = buildPageCopy(gene, modelType);
   const faqs = buildTierGeneModFaqs({ gene: gene.symbol, modLabel: modelType.display_name });
   const relatedGenes = await getRelatedGenes(gene.symbol, 8);
   const siblings = await getSiblingBuildInquiryPages(gene.symbol, modSlug);
   const catalogModels = await getModelsByGene(gene.symbol);
   const catalogTypes = [...new Set(catalogModels.map((m) => m.modelType).filter(Boolean))];
+  // Count the catalog here rather than trusting the ingested number on the gene row: the page has
+  // the real rows in hand, so the sentence cannot claim stock we do not hold.
+  const tally = {
+    total: catalogModels.length,
+    byType: catalogModels.reduce<Record<string, number>>((acc, m) => {
+      if (m.modelType) acc[m.modelType] = (acc[m.modelType] ?? 0) + 1;
+      return acc;
+    }, {}),
+  };
+  const copy = buildPageCopy(gene, modelType, tally);
   // Only match publications on a human symbol that is really one. The field
   // is the mouse symbol uppercased for almost every row, and matching on it
   // pulls in unrelated work: the gene "Pd" carries "PD", which collides with

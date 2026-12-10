@@ -36,10 +36,41 @@ function designNote(gene: GeneRow): string {
   return `${gene.symbol} has been studied in mice for years. We design the allele around your readout and around what the published work already shows, and we go through that with you before anything is built.`;
 }
 
-function alleleGap(gene: GeneRow): string {
-  const total = gene.existing_allele_count;
-  const cond = gene.existing_conditional_count;
-  const ko = gene.existing_knockout_count;
+/** Catalog model types, in the order a reader expects them, with no hyphens for the copy lint. */
+const TYPE_WORDS: Array<[string, string]> = [
+  ['Conditional Knockout', 'conditional knockout'],
+  ['Knockout', 'knockout'],
+  ['Knockin', 'knockin'],
+  ['Humanized', 'humanized'],
+  ['Transgenic', 'transgenic'],
+  ['Xenograft-Applicable', 'xenograft applicable'],
+  ['Immunodeficient', 'immunodeficient'],
+  ['Other', 'other'],
+];
+
+/** A live tally of the gene's catalog models, counted on the page from the catalog itself. */
+export type CatalogTally = { total: number; byType: Record<string, number> };
+
+function phrase(parts: string[]): string {
+  if (parts.length <= 1) return parts.join('');
+  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+}
+
+/**
+ * 2026-12-10: this sentence used to be built from gene.existing_allele_count, which the ingest
+ * sets and which was wrong for eight genes, five of them because the ingest added a hardcoded
+ * guess. It is now built from the catalog rows the page has already fetched, so it cannot drift
+ * from what the catalog holds and it names every model class instead of leaving a remainder as
+ * "1 other". Kristen Coughlin's question on 2026-12-02 was what the unnamed third Trex1 allele
+ * was, and a reader assuming it was humanized is exactly the risk. Now nothing is unnamed.
+ *
+ * The gene row counts stay as the fallback for callers that have no catalog data, such as the
+ * metadata and schema builders.
+ */
+function alleleGap(gene: GeneRow, tally?: CatalogTally): string {
+  const total = tally ? tally.total : gene.existing_allele_count;
+  const cond = tally ? (tally.byType['Conditional Knockout'] ?? 0) : gene.existing_conditional_count;
+  const ko = tally ? (tally.byType['Knockout'] ?? 0) : gene.existing_knockout_count;
 
   if (total === 0) {
     return `We have no ${gene.symbol} model in the catalog. We can make one. It would be the first ${gene.symbol} line we have built, designed to your specification by homologous recombination targeting and characterized before germline transmission.`;
@@ -57,11 +88,21 @@ function alleleGap(gene: GeneRow): string {
   // we have 3 catalog models. He is right on both counts, and the sourcing claim was false as
   // well: calling our own catalog the published literature overstated where the number came from.
   const named: string[] = [];
-  if (cond > 0) named.push(`${cond} conditional knockout`);
-  if (ko > 0) named.push(`${ko} knockout`);
-  const other = Math.max(0, total - cond - ko);
-  if (other > 0) named.push(`${other} other`);
-  const breakdown = named.length ? `: ${named.join(', ')}.` : '.';
+  if (tally) {
+    for (const [key, word] of TYPE_WORDS) {
+      const n = tally.byType[key] ?? 0;
+      if (n > 0) named.push(`${n} ${word}`);
+    }
+    const counted = named.length ? Object.values(tally.byType).reduce((a, b) => a + b, 0) : 0;
+    const unclassified = Math.max(0, total - counted);
+    if (unclassified > 0) named.push(`${unclassified} of another kind`);
+  } else {
+    if (cond > 0) named.push(`${cond} conditional knockout`);
+    if (ko > 0) named.push(`${ko} knockout`);
+    const other = Math.max(0, total - cond - ko);
+    if (other > 0) named.push(`${other} of another kind`);
+  }
+  const breakdown = named.length ? `: ${phrase(named)}.` : '.';
   return `We have ${total} ${gene.symbol} catalog model${total === 1 ? '' : 's'}${breakdown} The ${gene.symbol} catalog page lists each one with its catalog number and where it stands today, whether that is live animals, cryopreserved sperm or still in development. Anything else, we make.`;
 }
 
@@ -143,7 +184,7 @@ function typeSpecificNote(gene: GeneRow, modelType: ModelTypeRow): string {
   return '';
 }
 
-export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow): PageCopy {
+export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow, tally?: CatalogTally): PageCopy {
   const h1 = `${gene.symbol} ${modelType.display_name} Mouse`;
   const heroIntro =
     'Since 1998, ingenious targeting laboratory has delivered 2,800+ projects with 100% germline transmission guarantee and 800+ peer reviewed publications.';
@@ -151,7 +192,7 @@ export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow): PageCopy 
   // is in it. So the page opens by saying what we have and what we would make, in that order.
   const geneFraming = `This page is about ${gene.symbol}${gene.name ? ` (${gene.name})` : ''} ${modelType.display_name.toLowerCase()} mice. It tells you what we already hold in the catalog, and what we would make for you if the line you need is not there.`;
   const viab = designNote(gene);
-  const gap = alleleGap(gene);
+  const gap = alleleGap(gene, tally);
   const rationale = modificationRationale(modelType);
   const typeNote = typeSpecificNote(gene, modelType);
   // The lead above this already says quotes return in about 24 hours, so repeating it here read as
