@@ -43,7 +43,7 @@ export function buildGeneModDirectAnswer(props: GeneModAiAnswerLeadProps): strin
   // back in 24 hours. Split, with her wording for the second half.
   return (
     `ingenious targeting laboratory designs and generates ${entity} ${modLower} mouse models to your ` +
-    `specification. Quotes return in about 24 hours. Every model we generate carries guaranteed ` +
+    `specification. Quotes return in about 24 hours. Every model we build comes with guaranteed ` +
     `germline transmission and strict United States QC guidelines.`
   );
 }
@@ -63,7 +63,7 @@ export default function GeneModAiAnswerLead(props: GeneModAiAnswerLeadProps) {
   // promise about completion on a page where the model has yet to be built.
   const qcStandard = hasReadyStock
     ? 'Documented Germline Transmission'
-    : 'Germline Transmission Documented On Completion';
+    : 'Germline Transmission On Completion';
 
   return (
     <section

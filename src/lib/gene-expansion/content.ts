@@ -50,9 +50,9 @@ function alleleGap(gene: GeneRow): string {
   if (cond > 0) named.push(`${cond} conditional`);
   if (ko > 0) named.push(`${ko} knockout`);
   const other = Math.max(0, total - cond - ko);
-  if (other > 0) named.push(`${other} of another allele class`);
+  if (other > 0) named.push(`${other} other`);
   const breakdown = named.length ? `: ${named.join(', ')}.` : '.';
-  return `${total} published allele${total === 1 ? '' : 's'} are indexed for ${gene.symbol} in the sources we track${breakdown} That count describes the published landscape and not models held in stock. Ask us for the allele by allele list for this gene. Where the published set lacks the modification you need, ingenious targeting laboratory builds that allele with documented germline transmission.`;
+  return `${total} published allele${total === 1 ? '' : 's'} are indexed for ${gene.symbol}${breakdown} These come from the literature, not from stock we hold. Ask us for the full list. Where the published set lacks the modification you need, ingenious targeting laboratory builds that allele with documented germline transmission.`;
 }
 
 function modificationRationale(modelType: ModelTypeRow): string {
@@ -74,7 +74,7 @@ function modificationRationale(modelType: ModelTypeRow): string {
     // conditional and the cDNA alternative is named. "Documents junctions and expression before
     // germline transmission" was factually wrong, in her words, because expression is not
     // documented before germline transmission. That claim is removed here and everywhere else.
-    return `Humanization can include replacing the mouse coding sequence with human ortholog sequence at the endogenous locus while keeping native regulatory context. A cDNA approach can alternatively be used. Gene targeting will document junctions before germline transmission.`;
+    return `Humanization can replace the mouse coding sequence with the human sequence at the endogenous locus, which keeps expression under native control. A cDNA knockin is the other route. Gene targeting will document junctions before germline transmission. Contact us for the targeting design on this gene.`;
   }
   if (slug === 'reporter') {
     return `Reporter alleles fuse a detectable marker to endogenous regulation so expression mirrors the native locus. Gene targeting will document junctions before germline transmission.`;
@@ -108,15 +108,15 @@ function typeSpecificNote(gene: GeneRow, modelType: ModelTypeRow): string {
   const slug = modelType.slug;
   if (slug === 'humanized' && hasRealHumanOrtholog(gene)) {
     // Kristen Coughlin, 2026-12-02 and 2026-12-04: naming the ortholog is fine where the value is
-    // verified, but the old sentence asserted which part of the locus was replaced. She approved
-    // this wording instead, because the targeting design differs model by model.
-    return `Human ortholog ${gene.human_ortholog_symbol} guides humanization design. The mouse gene is replaced with the human gene at the endogenous locus. Contact us for the specific targeting design.`;
+    // verified, but the old sentence asserted which part of the locus was replaced.
+    //
+    // 2026-12-10: the replacement claim belongs in modificationRationale, which also runs on a
+    // humanized page. Saying it here too put the same claim twice on one page, hedged in one
+    // place and asserted in the other, which is the redundancy she asked to have removed.
+    return `Human ortholog ${gene.human_ortholog_symbol} guides the design.`;
   }
   if (slug === 'humanized') {
-    // Her approved generic sentence, for genes where the human match is not one to one and for
-    // engineered loci such as Rosa26, H11 and TIGRE. The previous two sentence version claimed
-    // replacement boundaries and human transcript confirmation, which she marked redundant and cut.
-    return `The mouse gene is replaced with the human gene at the endogenous locus. Contact us for the specific targeting design.`;
+    return '';
   }
   if (slug === 'point-mutation' && (gene.clinvar_pathogenic_count > 0 || gene.omim_ids.length > 0)) {
     const omim = gene.omim_ids.length ? ` OMIM entries ${gene.omim_ids.slice(0, 3).join(', ')} inform variant choice.` : '';
@@ -142,8 +142,10 @@ export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow): PageCopy 
   const gap = alleleGap(gene);
   const rationale = modificationRationale(modelType);
   const typeNote = typeSpecificNote(gene, modelType);
+  // The lead above this already says quotes return in about 24 hours, so repeating it here read as
+  // filler. The quote contents are the new information, so that is all this sentence carries.
   const timeline =
-    'Quotes return in about 24 hours with milestones, pricing, and options for cryo or live dispatch.';
+    'Every quote includes milestones, pricing, and the choice of cryo or live dispatch.';
 
   const headings = [
     'Scientific design',

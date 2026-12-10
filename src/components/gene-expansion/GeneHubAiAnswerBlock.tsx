@@ -230,7 +230,7 @@ function FactTable({
   const qcCol = [
     catalogCount > 0
       ? 'Documented Germline Transmission'
-      : 'Germline Transmission Documented On Completion',
+      : 'Germline Transmission On Completion',
     'Strict United States QC Guidelines',
     hasXenograft ? 'Xenograft Applicable Strains' : 'Cryo or Live Dispatch Options',
   ];
