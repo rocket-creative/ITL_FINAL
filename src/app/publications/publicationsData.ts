@@ -42,6 +42,14 @@ export interface PublicationsByYear {
 export const publicationsByYear: PublicationsByYear = {
   "2026": [
     {
+      authors: "Smidak R, Poria D, Gao F, Dong Z, Zhang J, Bassetto M, Risaliti E, Tworak A, Liu W, Kefalov VJ, Palczewski K.",
+      year: 2026,
+      title: "Functional asymmetry and essential structural roles of PDE6α and PDE6β subunits in rod-photoreceptor integrity",
+      journal: "Proc Natl Acad Sci U S A",
+      volume: "123(24):e2604088123",
+      link: "https://pubmed.ncbi.nlm.nih.gov/42258712/"
+    },
+    {
       authors: "Seabrook LT, Aukema RJ, Schmidt BD, Edwards JA, Hall AG, Ventura BF, Foilb AR, Ponomareva OY, Potter DN, Chace NS, Ressler KJ, Leiser SC, Mermelstein SG, Bardehle S, Carlezon WA Jr.",
       year: 2026,
       title: "PDE4B deficiency in female mice leads to enhanced extinction learning and blunted stress reactivity",
@@ -1419,14 +1427,6 @@ export const publicationsByYear: PublicationsByYear = {
       volume: "10(1): 120",
       link: "https://pubmed.ncbi.nlm.nih.gov/35052799/"
     },
-    {
-      authors: "Cheng C, Weiss L, Leinonen H, Shmara A, Yin HZ, Ton T, Do A, Lee J, Ta L, Mohanty E, Vargas J, Weiss J, Palczewski K, Kimonis V.",
-      year: 2022,
-      title: "VCP/p97 inhibitor CB-5083 modulates muscle pathology in a mouse model of VCP inclusion body myopathy.",
-      journal: "J Transl Med",
-      volume: "20(1): 21",
-      link: "https://pubmed.ncbi.nlm.nih.gov/34998409/"
-    }
   ],
   "2021": [
     {
@@ -1920,22 +1920,6 @@ export const publicationsByYear: PublicationsByYear = {
       link: "https://pubmed.ncbi.nlm.nih.gov/32619424/"
     },
     {
-      authors: "Daly M, Xavier R, Mohanan V, Lassen K.",
-      year: 2020,
-      title: "Compositions and methods for treating inflammatory bowel diseases",
-      journal: "US Patent Application No.20200246488",
-      volume: "",
-      link: "http://www.freepatentsonline.com/y2020/0246488.html"
-    },
-    {
-      authors: "Ariizumi K, Cruz P.",
-      year: 2020,
-      title: "Anti-dc-hil antibodies for cancer diagnosis, prognosis and therapy",
-      journal: "US Patent Application No.US20200206343",
-      volume: "",
-      link: "https://patents.google.com/patent/US20180064809A1/en"
-    },
-    {
       authors: "Choi J, Diao H, Faliti CE, Truong J, Rossi M, Bélanger S, Yu B, Goldrath AW, Pipkin ME, Crotty S.",
       year: 2020,
       title: "Bcl-6 is the nexus transcription factor of T follicular helper cells via repressor-of-repressor circuits",
@@ -2378,14 +2362,6 @@ export const publicationsByYear: PublicationsByYear = {
       link: "https://www.ncbi.nlm.nih.gov/pubmed/30721151"
     },
     {
-      authors: "Hussain M, Mondal P, Song WJ.",
-      year: 2019,
-      title: "Compositions and methods for treating diabetes",
-      journal: "US Patent No.10220069B2",
-      volume: "",
-      link: "https://patents.google.com/patent/US10220069B2/en"
-    },
-    {
       authors: "Varadaraj K, Kumari S.",
       year: 2019,
       title: "Deletion of Seventeen Amino Acids at the C-Terminal End of Aquaporin 0 Causes Distortion Aberration and Cataract in the Lenses of AQP0ΔC/ΔC Mice",
@@ -2418,14 +2394,6 @@ export const publicationsByYear: PublicationsByYear = {
       link: "https://www.ncbi.nlm.nih.gov/pubmed/30807587"
     },
     {
-      authors: "Palczewski K, Maeda A, Golczak M.",
-      year: 2019,
-      title: "Compounds and methods of treating ocular disorders",
-      journal: "US Patent No.10208049B2",
-      volume: "",
-      link: "https://patents.google.com/patent/US10208049B2/en"
-    },
-    {
       authors: "Conley SM, Stuck MW, Watson JN, Zulliger R, Burnett JL, Naash MI.",
       year: 2019,
       title: "Prph2 initiates outer segment morphogenesis but maturation requires Prph2/Rom1 oligomerization",
@@ -2440,14 +2408,6 @@ export const publicationsByYear: PublicationsByYear = {
       journal: "Redox Biol",
       volume: "21:101063",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/30576919"
-    },
-    {
-      authors: "Onaivi ES, Qing-Rong L.",
-      year: 2019,
-      title: "Transgenic Mice",
-      journal: "US Patent Application No.US2019/0029238 A1",
-      volume: "",
-      link: "https://patentimages.storage.googleapis.com/7b/58/1e/b484814e486d8e/US20190029238A1.pdf"
     }
   ],
   "2018": [
@@ -2580,28 +2540,12 @@ export const publicationsByYear: PublicationsByYear = {
       link: "https://www.ncbi.nlm.nih.gov/pubmed/29961824"
     },
     {
-      authors: "Kimonis V, Nalbandian A.",
-      year: 2018,
-      title: "Exon skipping technology in VCP disease",
-      journal: "US Patent No.10093932B2",
-      volume: "",
-      link: "https://patents.google.com/patent/US10093932B2/en"
-    },
-    {
       authors: "Fink EC, McConkey M, Adams DN, Haldar SD, Kennedy JA, Guirguis AA, Udeshi ND, Mani DR, Chen M, Liddicoat B, Svinkina T, Nguyen AT, Carr SA, Ebert BL.",
       year: 2018,
       title: "Crbn I391V is sufficient to confer in vivo sensitivity to thalidomide and its derivatives in mice",
       journal: "Blood",
       volume: "132(14):1535-1544",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/30064974"
-    },
-    {
-      authors: "Bishop, TE.",
-      year: 2018,
-      title: "Multi-image color refinement with application to disparity estimation",
-      journal: "US Patent No.10,097,805 B2",
-      volume: "",
-      link: "https://patents.google.com/patent/US10097805B2/en"
     },
     {
       authors: "Wang C, de Mochel NSR, Christenson SA, Cassandras M, Moon R, Brumwell AN, Byrnes LE, Li A, Yokosaki Y, Shan P, Sneddon JB, Jablons D, Lee PJ, Matthay MA, Chapman HA, Peng T.",
@@ -2626,14 +2570,6 @@ export const publicationsByYear: PublicationsByYear = {
       journal: "Neuropsychopharmacology",
       volume: "43(11): 2299-2309",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/30131563"
-    },
-    {
-      authors: "Defrances MC, Kane LP.",
-      year: 2018,
-      title: "Manipulation of T Cell and Mast Cell Activation by PIK3IP1",
-      journal: "US Patent Application No.15/909322",
-      volume: "",
-      link: "http://www.freepatentsonline.com/y2018/0250393.html"
     },
     {
       authors: "Obana EA, Zhou Q, Furmanski O, Doughty ML.",
@@ -2756,14 +2692,6 @@ export const publicationsByYear: PublicationsByYear = {
       link: "https://www.ncbi.nlm.nih.gov/pubmed/29632360"
     },
     {
-      authors: "Gale Jr MJ, Schnell G, Loo Y.",
-      year: 2018,
-      title: "Methods and Compositions for Activation of Innate Immune Responses Through RIG-I Like Receptor Signaling",
-      journal: "US Patent Application No.15/711934",
-      volume: "",
-      link: "http://www.freepatentsonline.com/y2018/0104325.html"
-    },
-    {
       authors: "Wallace CH, Wu BX, Salem M, Ansa-Addo EA, Metelli A, Sun S, Gilkeson G, Shlomchik MJ, Liu B, Li Z.",
       year: 2018,
       title: "B lymphocytes confer immune tolerance via cell surface GARP-TGF-β complex",
@@ -2786,14 +2714,6 @@ export const publicationsByYear: PublicationsByYear = {
       journal: "PLoS One",
       volume: "13(3): e0194202",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/29518136"
-    },
-    {
-      authors: "Ariizumi K, Cruz P.",
-      year: 2018,
-      title: "Anti-dc-hil antibodies for cancer diagnosis, prognosis and therapy",
-      journal: "US Patent No.20180064809A1",
-      volume: "",
-      link: "https://patents.google.com/patent/US20180064809A1/en"
     },
     {
       authors: "Cardamone MD, Tanasa B, Cederquist CT, Huang J, Mahdaviani K, Li W, Rosenfeld MG, Liesa M, Perissi V.",
@@ -2908,14 +2828,6 @@ export const publicationsByYear: PublicationsByYear = {
       journal: "J Biol Chem",
       volume: "44: 18091-18097",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/28912269"
-    },
-    {
-      authors: "Albertini E, Mayr E, Taferner A, Pircher H, Jansen-Duerr P, Von Grafenstein S, Kramer C, Liedl KR, Diener T, Metzger C.",
-      year: 2017,
-      title: "Uses of FAHD1",
-      journal: "US Patent No.20170312343A1",
-      volume: "",
-      link: "https://patents.google.com/patent/US20170312343A1/en"
     },
     {
       authors: "Valnegri P, Huang J, Yamada T, Yang Y, Mejia LA, Cho HY, Oldenborg A, Bonni A.",
@@ -3358,14 +3270,6 @@ export const publicationsByYear: PublicationsByYear = {
       journal: "J Leukoc Biol",
       volume: "100(4): 665-677",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/27084569"
-    },
-    {
-      authors: "Onaivi ES, Liu QR.",
-      year: 2016,
-      title: "Transgenic mice",
-      journal: "WO Patent No.2016137966A1",
-      volume: "",
-      link: "https://patents.google.com/patent/WO2016137966A1/en"
     },
     {
       authors: "Cheng HY, Gaddis DE, Wu R, McSkimming C, Haynes LD, Taylor AM, McNamara CA, Sorci-Thomas M, Hedrick CC.",
@@ -4146,14 +4050,6 @@ export const publicationsByYear: PublicationsByYear = {
       journal: "PLoS One 9: e96535",
       volume: "",
       link: "https://www.ncbi.nlm.nih.gov/pubmed/24831988"
-    },
-    {
-      authors: "Palczewski K, Maeda A, Golczak M.",
-      year: 2014,
-      title: "Compounds and methods of treating ocular disorders",
-      journal: "US Patent 8722669B2",
-      volume: "",
-      link: "https://patents.google.com/patent/US8722669B2/en"
     },
     {
       authors: "Tabata M, Rodgers JT, Hall JA, Lee Y, Jedrychowski MP, Gygi SP, Puigserver P.",

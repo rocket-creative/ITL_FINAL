@@ -67,12 +67,12 @@ export function doiFromLink(link: string | undefined): string | null {
 /**
  * True when the link points at a patent rather than a paper.
  *
- * 13 records are patents (patents.google.com, freepatentsonline,
- * patentimages). They are real and they belong on the publications page, but
- * typing a patent as a `ScholarlyArticle` asserts something false about what
- * the document is, and `citation` on a service page is read as peer reviewed
- * validation. They are excluded from the citation graph and keep their place
- * in the visible list.
+ * The publications list held 13 patents until 2026-12-16, when Kristen
+ * Coughlin asked for them to be replaced by peer reviewed papers, so none
+ * remain. This stays as a guard: typing a patent as a `ScholarlyArticle`
+ * asserts something false about what the document is, and `citation` on a
+ * service page is read as peer reviewed validation, so a patent added later is
+ * still kept out of the citation graph.
  */
 export function isPatent(link: string | undefined): boolean {
   if (!link) return false;
