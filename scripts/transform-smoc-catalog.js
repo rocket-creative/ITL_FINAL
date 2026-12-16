@@ -103,6 +103,10 @@ function renameCatalogNumber(smocNum) {
   return smocNum.replace(/^NMX?-/, '').replace(/-/g, ' ');
 }
 
+// Since 2026-12-16 the stored gene name keeps the part after a hyphen that belongs to the name
+// (hPD-1, h4-1BB, Nkx3-1) and drops bracketed notes; the rule is
+// src/lib/catalog/geneNameFromAbbreviation.ts. Bring this function in line with it before the next import,
+// or a fresh import will cut those names short again.
 function extractGeneName(abbrev) {
   if (!abbrev) return '';
   return abbrev.split('-')[0].trim();

@@ -47,6 +47,7 @@
 
 import { CATALOG_SERP_OVERRIDES } from '@/lib/seo/catalogSerp';
 import { GENERATED_GENE_ALIASES } from './generatedGeneAliases';
+import { CORRECTED_NAME_CROSS_ALIASES, RETIRED_GENE_NAMES } from './correctedGeneNames';
 
 /**
  * Names that contribute their catalog rows to a canonical gene but KEEP their
@@ -99,7 +100,10 @@ export const CATALOG_GENE_ALIASES: Readonly<Record<string, readonly string[]>> =
   for (const [canonical, aliases] of Object.entries(GENERATED_GENE_ALIASES)) {
     merged[canonical] = [...aliases];
   }
-  for (const [canonical, curated] of Object.entries(CURATED_GENE_ALIASES)) {
+  for (const [canonical, curated] of [
+    ...Object.entries(CURATED_GENE_ALIASES),
+    ...Object.entries(CORRECTED_NAME_CROSS_ALIASES),
+  ]) {
     const seen = new Set<string>();
     merged[canonical] = [...curated, ...(merged[canonical] ?? [])].filter((alias) => {
       const key = alias.toLowerCase();
@@ -110,6 +114,10 @@ export const CATALOG_GENE_ALIASES: Readonly<Record<string, readonly string[]>> =
   }
   return merged;
 })();
+
+const RETIRED_BY_LOWER: ReadonlyMap<string, string> = new Map(
+  Object.entries(RETIRED_GENE_NAMES).map(([oldName, target]) => [oldName.toLowerCase(), target]),
+);
 
 /** Reverse index: raw gene_name (lowercased) -> canonical symbol. */
 const REVERSE_ALIASES: ReadonlyMap<string, string> = (() => {
@@ -156,6 +164,10 @@ export function catalogGeneNamesFor(geneName: string): string[] {
  */
 export function canonicalGeneFor(geneName: string): string | undefined {
   const lower = geneName.toLowerCase();
+  // A cut short or annotated name retired on 2026-12-16 goes to its corrected page, and on to that
+  // page's own canonical gene if it has one (hIL6(M -> hIL6 -> Il6).
+  const retired = RETIRED_BY_LOWER.get(lower);
+  if (retired) return canonicalGeneFor(retired) ?? retired;
   if (CANONICAL_KEYS.has(lower)) return undefined; // already canonical
   // A curated page is never redirected away, though its rows still roll up
   // into the canonical gene hub via catalogGeneNamesFor.

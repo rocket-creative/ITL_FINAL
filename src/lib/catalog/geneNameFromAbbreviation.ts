@@ -17,7 +17,8 @@
  *   - a Roman numeral (OT-I, OT-II);
  *   - any part after a family whose members are hyphenated by convention (H2-Oa, Hbb-bs,
  *     Hba-a2, HLA-DR4, hHLA-A2.1), unless that part is an allele word;
- *   - a bracket opened before a hyphen is read to its close (hIL6(M-NSG), hAPOE4(E1-E4)).
+ *   - a bracket opened before a hyphen is read to its close (hIL6(M-NSG), hAPOE4(E1-E4)), and then
+ *     dropped with every other bracketed note (see dropNotes).
  *
  * A promoter or targeting locus (pAlb-hPCSK9, R26-attB, H11-...) is left as it was: the part after
  * the hyphen there is the payload, not the rest of a name, and moving those is a separate decision.
@@ -58,9 +59,9 @@ function continuesName(name: string, part: string): boolean {
   // The family test reads the last symbol of a cross, so hCD40/hPD-1 is judged on "hPD".
   const last = (name.split('/').pop() ?? name).replace(/\(.*$/, '');
   if (HYPHENATED_FAMILIES.has(last)) return /^[A-Za-z]{1,3}\d*[a-z]?\d*(\.\d+)?(\*[\d:]+)?$/.test(word);
-  // One or two digits, optionally a short suffix: Nkx3-1, Krtap2-20, Mir211-5p, h4-1BB. Three or
+  // One or two digits, optionally a short suffix: Nkx3-1, Krtap2-20, Mir211-5p, h4-1BB, h4-1BBL. Three or
   // more digits with letters is a mutation (Cdk3-561DM), not a name.
-  if (/^\d{1,2}[A-Za-z]{0,2}$/.test(word)) return true;
+  if (/^\d{1,2}[A-Za-z]{0,3}$/.test(word)) return true;
   if (/^L\d+$/.test(word)) return true;
   if (/^(I|II|III|IV)$/.test(word)) return true;
   return false;
@@ -76,9 +77,26 @@ export function geneNameFromAbbreviation(abbreviation: string | null | undefined
     name += `-${parts[i]}`;
     i += 1;
   }
-  while (i < parts.length && continuesName(name, parts[i])) {
+  // A bracket opened further on (HLA-A24.2/B2M(M-NSG)) is also read to its close before notes drop.
+  while (i < parts.length && (openBrackets(name) > 0 || continuesName(name, parts[i]))) {
     name += `-${parts[i]}`;
     i += 1;
   }
-  return name.trim();
+  return dropNotes(name);
+}
+
+/**
+ * Copy, strain and exon notes in brackets are not part of the gene name: hPD-1(3), hCTLA-4(BALB/c),
+ * hIL6(M-NSG), h4-1BB(BALB/c,2) and hAPOE4(E1-E4) are filed as hPD-1, hCTLA-4, hIL6, h4-1BB and
+ * hAPOE4. The full designation stays in model_abbreviation. Decided 2026-12-16.
+ */
+export function dropNotes(name: string): string {
+  let out = name;
+  let prev = '';
+  while (out !== prev) {
+    prev = out;
+    // Only a bracket that ends a name or a cross member is a note; Gt(ROSA)26Sor keeps its own.
+    out = out.replace(/\s*[(（][^()（）]*[)）](?=\s*$|\s*\/|[(（])/g, '');
+  }
+  return out.replace(/\s*\/\s*/g, '/').trim();
 }

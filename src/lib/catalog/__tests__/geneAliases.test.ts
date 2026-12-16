@@ -108,12 +108,13 @@ describe('generated alias layer', () => {
     expect(catalogGeneNamesFor('Vegfa')).toContain('hVEGFA');
   });
 
-  it('omits names truncated at a delimiter', () => {
-    // "hPD" is really hPD-1 / hPD-L1 (Pdcd1 and Cd274) cut at the hyphen, so
-    // no single parent is correct; "h4" is h4-1BB (Tnfrsf9). Parenting either
-    // by de-prefixing would file rows under a gene that does not exist.
-    expect(canonicalGeneFor('hPD')).toBeUndefined();
-    expect(canonicalGeneFor('h4')).toBeUndefined();
+  it('never parents a truncated name by de-prefixing', () => {
+    // "hPD" was hPD-1 / hPD-L1 (Pdcd1 and Cd274) cut at the hyphen, and "h4"
+    // was h4-1BB (Tnfrsf9). De-prefixing would have filed them under "Pd" and
+    // "4". Since the 2026-12-16 name correction they 301 to the corrected
+    // pages instead (correctedGeneNames.ts).
+    expect(canonicalGeneFor('hPD')).toBe('hPD-1');
+    expect(canonicalGeneFor('h4')).toBe('h4-1BB');
   });
 
   it('never redirects onto a gene with no catalog page', () => {
