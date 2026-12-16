@@ -2,6 +2,29 @@
  * FAQ blocks for Tier pages + FAQPage JSON-LD.
  */
 
+import { engraftedFamilyFor, type EngraftedModelFamily } from '@/lib/catalog/engraftedModels';
+
+/**
+ * huHSC and huPBMC are engrafted lines, not genes (see engraftedModels.ts). The gene questions
+ * would promise germline transmission, cryopreserved sperm and Cre plans, none of which apply.
+ */
+function engraftedFaqs(f: EngraftedModelFamily): FaqItem[] {
+  return [
+    {
+      question: `What ${f.name} mouse models are available?`,
+      answer: `The ${f.name} lines we hold are listed on this page with a catalog number and their current status. ${f.summary} They are not genetically humanized: the human cells are introduced into each animal and are not inherited.`,
+    },
+    {
+      question: `Do you ship live ${f.name} animals?`,
+      answer: `Engrafted lines are supplied as live animals. Send us your study dates and cohort size and we will confirm availability and lead time.`,
+    },
+    {
+      question: `How do I request a quote for ${f.name} mice?`,
+      answer: `Use the inquire button on any ${f.name} listing, or the quote form, with the host line you want, your cohort size and your study dates.`,
+    },
+  ];
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -13,6 +36,8 @@ export function buildTierGeneModFaqs(params: {
   tissueOrDriver?: string;
 }): FaqItem[] {
   const { gene, modLabel, tissueOrDriver } = params;
+  const engrafted = engraftedFamilyFor(gene);
+  if (engrafted) return engraftedFaqs(engrafted);
   const ctx = tissueOrDriver ? `${tissueOrDriver.replace(/-/g, ' ')} focused ` : '';
   return [
     {
@@ -30,6 +55,34 @@ export function buildTierGeneModFaqs(params: {
     {
       question: `How do I request a quote for ${gene}?`,
       answer: `Use the inquire button on any ${gene} listing, or the quote form. Tell us what the allele has to do, your Cre plan if you have one, the strain background and how many animals you need. A scientist reads it, not a sales desk, and you get pricing, milestones and the quickest route to animals you can actually experiment on.`,
+    },
+  ];
+}
+
+/**
+ * Kristen Coughlin, 2026-12-16, item 9: the questions and answers for the humanized gene pages
+ * that have no catalog line for the combination (the Trex1 humanized page and every page built
+ * the same way). Her wording, with the gene and modification filled in.
+ */
+export function buildHumanizedBuildInquiryFaqs(params: { gene: string; modLabel: string }): FaqItem[] {
+  const { gene, modLabel } = params;
+  const mod = modLabel.toLowerCase();
+  return [
+    {
+      question: `What ${gene} ${mod} mouse models are available?`,
+      answer: `Any off-the-shelf ${gene} ${mod} lines currently in our repository are listed on this page. If your experimental design requires a specific allele design not available in our catalog, we offer custom model generation.`,
+    },
+    {
+      question: 'Which Cre driver line is best for my conditional experiments?',
+      answer: `Selecting an optimal Cre driver depends on three primary parameters: the developmental or inducible timing of activation, recombination efficiency in your target cells, and potential off-target ("leaky") expression in non-target tissues. Share your target organ and specific cell population with us, and we will curate a shortlist of established, peer-reviewed Cre lines validated in that tissue, along with recommendations for appropriate reporter crosses and breeding controls.`,
+    },
+    {
+      question: `Do you ship live ${gene} animals?`,
+      answer: `Yes. For catalog lines maintained as active breeding colonies, we ship live mice accompanied by comprehensive health certificates and genotyping QC documentation. If a line is archived as cryopreserved sperm, the listing will note its status.`,
+    },
+    {
+      question: `How do I request a quote for a ${gene} model?`,
+      answer: `Click the Inquire button on any ${gene} listing or submit your project details through our quote form. To help us scope the project accurately, please include your intended allele function, planned Cre driver (if applicable), desired genetic background (e.g., C57BL/6J), and estimated cohort size. You will receive a tailored proposal outlining project milestones, pricing, and the fastest path to study-ready cohorts.`,
     },
   ];
 }

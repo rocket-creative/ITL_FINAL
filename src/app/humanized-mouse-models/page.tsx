@@ -217,6 +217,7 @@ const checkpointTableData = [
 // Verified testimonials from master data - https://www.genetargeting.com/testimonials
 import { HUMANIZED_TESTIMONIALS, formatAuthorWithCredentials } from '@/data/verifiedTestimonials';
 import FAQPageSchema from '@/components/UXUIDC/FAQPageSchema';
+import { ENGRAFTED_MODEL_FAMILIES } from '@/lib/catalog/engraftedModels';
 
 const testimonialsData = HUMANIZED_TESTIMONIALS.map(t => ({
   quote: t.quote,
@@ -425,6 +426,30 @@ export default function HumanizedMouseModelsPage() {
             },
           ]}
         />
+
+        {/* Kristen Coughlin, 2026-12-16: say that our humanized lines are genetically humanized, and
+            describe the six engrafted lines separately, in a scientist's terms, rather than folding
+            them into that statement. Wording for the two families lives in engraftedModels.ts. */}
+        <section aria-labelledby="genetic-vs-engrafted" style={{ backgroundColor: '#ffffff', padding: '48px 20px' }}>
+          <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+            <h2 id="genetic-vs-engrafted" style={{ color: '#0a253c', fontFamily: 'Poppins, sans-serif', fontSize: '1.5rem', fontWeight: 700, marginBottom: '16px' }}>
+              Genetically humanized and immune system humanized lines
+            </h2>
+            <p style={{ color: '#444', lineHeight: 1.8, marginBottom: '14px' }}>
+              Our humanized mice are genetically humanized: human sequence is engineered into the mouse genome, so the
+              modification is carried in the germline and passed to offspring.
+            </p>
+            <p style={{ color: '#444', lineHeight: 1.8, marginBottom: '14px' }}>
+              The catalog also holds six engrafted lines, which are immune system humanized instead. Each animal is a
+              severely immunodeficient host engrafted with human cells: four{' '}
+              <Link href="/all-catalog-mouse-models/gene/huHSC/" style={{ color: '#008080', fontWeight: 600 }}>huHSC lines</Link>{' '}
+              with {ENGRAFTED_MODEL_FAMILIES.huHSC.cells}, and two{' '}
+              <Link href="/all-catalog-mouse-models/gene/huPBMC/" style={{ color: '#008080', fontWeight: 600 }}>huPBMC lines</Link>{' '}
+              with {ENGRAFTED_MODEL_FAMILIES.huPBMC.cells}. The human cells are introduced into each animal and are not
+              inherited; only the engineered immunodeficient host strain is passed on by breeding.
+            </p>
+          </div>
+        </section>
 
         {/* Why Humanize Section */}
         <section style={{ backgroundColor: '#f8f9fa', padding: '60px 20px' }}>

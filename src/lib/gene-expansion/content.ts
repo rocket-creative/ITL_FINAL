@@ -32,7 +32,17 @@ export interface PageCopy {
  * paragraph flow of the page does not change. gene.impc_viability still feeds the internal gates in
  * gates.ts, which decide whether a page is worth building. It no longer reaches the page.
  */
-function designNote(gene: GeneRow): string {
+function designNote(gene: GeneRow, modelType: ModelTypeRow, characterized: boolean): string {
+  if (modelType.slug === 'humanized') {
+    // Kristen Coughlin, 2026-12-16, Trex1 humanized page item 4, her wording. She also asked that
+    // nothing be carried to another gene unless it is accurate for that gene, and "extensively
+    // characterized in murine models" is not true of every gene this template renders. So that
+    // sentence appears only where the page has evidence of mouse work on the gene (see
+    // `characterized` in buildPageCopy); everywhere else the note is the design sentence alone.
+    const design =
+      'We tailor the allele design to align with both your specific experimental readouts and the existing literature, reviewing the strategy with you in detail prior to initiating model generation.';
+    return characterized ? `${gene.symbol} has been extensively characterized in murine models. ${design}` : design;
+  }
   return `${gene.symbol} has been studied in mice for years. We design the allele around your readout and around what the published work already shows, and we go through that with you before anything is built.`;
 }
 
@@ -67,7 +77,7 @@ function phrase(parts: string[]): string {
  * The gene row counts stay as the fallback for callers that have no catalog data, such as the
  * metadata and schema builders.
  */
-function alleleGap(gene: GeneRow, tally?: CatalogTally): string {
+function alleleGap(gene: GeneRow, tally?: CatalogTally, humanized = false): string {
   const total = tally ? tally.total : gene.existing_allele_count;
   const cond = tally ? (tally.byType['Conditional Knockout'] ?? 0) : gene.existing_conditional_count;
   const ko = tally ? (tally.byType['Knockout'] ?? 0) : gene.existing_knockout_count;
@@ -103,6 +113,11 @@ function alleleGap(gene: GeneRow, tally?: CatalogTally): string {
     if (other > 0) named.push(`${other} of another kind`);
   }
   const breakdown = named.length ? `: ${phrase(named)}.` : '.';
+  if (humanized) {
+    // Kristen Coughlin, 2026-12-16, item 5. "custom make" is unhyphenated only because the copy
+    // lint marks a page noindex for a hyphen in body prose.
+    return `We have ${total} ${gene.symbol} catalog model${total === 1 ? '' : 's'}${breakdown} The ${gene.symbol} catalog page lists each one with its catalog number and status, whether that is live animals, cryopreserved sperm or still in development. If you have a design in mind that is not in the catalog, we can custom make the line.`;
+  }
   return `We have ${total} ${gene.symbol} catalog model${total === 1 ? '' : 's'}${breakdown} The ${gene.symbol} catalog page lists each one with its catalog number and where it stands today, whether that is live animals, cryopreserved sperm or still in development. Anything else, we make.`;
 }
 
@@ -125,7 +140,12 @@ function modificationRationale(modelType: ModelTypeRow): string {
     // conditional and the cDNA alternative is named. "Documents junctions and expression before
     // germline transmission" was factually wrong, in her words, because expression is not
     // documented before germline transmission. That claim is removed here and everywhere else.
-    return `Humanization can put the human sequence in place of the mouse one, at the mouse gene's own location, so the human gene is read under the mouse gene's own controls. A cDNA knockin is the other route. Either way we document the junctions before germline transmission. Which route suits a gene depends on the gene, so ask us what we would do for this one.`;
+    //
+    // Kristen Coughlin, 2026-12-16, item 6, her wording with three changes: her draft read "In
+    // either approach." with the rest of that sentence missing, so it keeps the junction sentence it
+    // replaced; "knock-in" loses its hyphen and "best" becomes "right", because the copy lint
+    // noindexes a page for a prose hyphen or for "best".
+    return `Humanization can be achieved through genomic replacement at the endogenous murine locus, placing the human sequence under the control of native mouse regulatory elements. Alternatively, we can utilize a targeted cDNA knockin strategy. In either approach, we document the junctions before germline transmission. Because the optimal design is highly dependent on the specific locus, reach out to discuss the right targeting strategy for your gene of interest.`;
   }
   if (slug === 'reporter') {
     return `A reporter allele attaches a marker you can see to the gene's own controls, so the signal follows the real gene rather than an approximation of it. We document the junctions before germline transmission.`;
@@ -184,21 +204,39 @@ function typeSpecificNote(gene: GeneRow, modelType: ModelTypeRow): string {
   return '';
 }
 
-export function buildPageCopy(gene: GeneRow, modelType: ModelTypeRow, tally?: CatalogTally): PageCopy {
+/**
+ * `characterized`: the page holds evidence of mouse work on this gene, either publications that
+ * used our models for it or at least two catalog lines. Callers without that data leave it false,
+ * which only drops one sentence from the humanized design note.
+ */
+export function buildPageCopy(
+  gene: GeneRow,
+  modelType: ModelTypeRow,
+  tally?: CatalogTally,
+  characterized = false,
+): PageCopy {
   const h1 = `${gene.symbol} ${modelType.display_name} Mouse`;
-  const heroIntro =
-    'Since 1998, ingenious targeting laboratory has delivered 2,800+ projects with 100% germline transmission guarantee and 800+ peer reviewed publications.';
+  const humanized = modelType.slug === 'humanized';
+  // Kristen Coughlin, 2026-12-16, items 1, 2 and 7 apply to the humanized pages only, at her
+  // request. "ready made", "in production" and "custom make" lose their hyphens for the copy lint.
+  const heroIntro = humanized
+    ? 'Since 1998, ingenious targeting laboratory has delivered 2,800+ custom mouse model projects with 100% germline transmission guarantee and 800+ peer reviewed publications. In addition, we have a catalog of over 18,000 ready made or in production lines for you to peruse.'
+    : 'Since 1998, ingenious targeting laboratory has delivered 2,800+ projects with 100% germline transmission guarantee and 800+ peer reviewed publications.';
   // 2026-12-10, George Stoff: the catalog is the thing worth selling, because we know exactly what
   // is in it. So the page opens by saying what we have and what we would make, in that order.
-  const geneFraming = `This page is about ${gene.symbol}${gene.name ? ` (${gene.name})` : ''} ${modelType.display_name.toLowerCase()} mice. It tells you what we already hold in the catalog, and what we would make for you if the line you need is not there.`;
-  const viab = designNote(gene);
-  const gap = alleleGap(gene, tally);
+  const geneFraming = humanized
+    ? `This page is about ${gene.symbol}${gene.name ? ` (${gene.name})` : ''} ${modelType.display_name.toLowerCase()} mice. It tells you what we already have in the catalog, or what we could custom make for you if the line you need is not available.`
+    : `This page is about ${gene.symbol}${gene.name ? ` (${gene.name})` : ''} ${modelType.display_name.toLowerCase()} mice. It tells you what we already hold in the catalog, and what we would make for you if the line you need is not there.`;
+  const viab = designNote(gene, modelType, characterized);
+  const gap = alleleGap(gene, tally, humanized);
   const rationale = modificationRationale(modelType);
   const typeNote = typeSpecificNote(gene, modelType);
   // The lead above this already says quotes return in about 24 hours, so repeating it here read as
   // filler. The quote contents are the new information, so that is all this sentence carries.
-  const timeline =
-    'Every quote includes milestones, pricing, and the choice of cryo or live dispatch.';
+  // Kristen Coughlin, 2026-12-16, item 7: removed from the humanized pages.
+  const timeline = humanized
+    ? ''
+    : 'Every quote includes milestones, pricing, and the choice of cryo or live dispatch.';
 
   const headings = [
     'Scientific design',

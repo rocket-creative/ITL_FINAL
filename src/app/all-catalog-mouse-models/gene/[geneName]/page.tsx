@@ -50,6 +50,7 @@ import { modCanonicalToSlug, modSlugToCanonical, resolveTissueOrDriverSlug } fro
 import { buildCatalogProductSchema, buildReadyToShipProperty } from '@/lib/seo/productSchema';
 import { getIndexableBuildInquiryLinksForGene, CANONICAL_MOD_SLUGS } from '@/lib/gene-expansion/db';
 import { slugToCatalogDisplay } from '@/lib/gene-expansion/catalogTypeMap';
+import { engraftedFamilyFor } from '@/lib/catalog/engraftedModels';
 import { resolveCanonicalModSlug } from '@/lib/gene-expansion/synonymRedirects';
 
 // On-demand ISR: pages render on first request, cache at edge for 24h.
@@ -264,6 +265,8 @@ export default async function GenePage({ params, searchParams }: Props) {
 
   const types = [...new Set(models.map(m => m.modelType))].filter(Boolean);
   const typeStr = types.length > 0 ? types.slice(0, 3).join(', ') : 'genetically engineered';
+  // huHSC and huPBMC are engrafted lines, not genes: see engraftedModels.ts.
+  const engrafted = engraftedFamilyFor(geneName);
 
   // Single source for the FAQ: this page emitted FAQPage JSON-LD whose
   // questions appeared nowhere in the rendered body, which is exactly what
@@ -610,7 +613,9 @@ export default async function GenePage({ params, searchParams }: Props) {
             <p style={{ color: '#666', fontSize: '.9rem', marginBottom: '28px', lineHeight: 1.7 }}>
               {models.length} {geneName} line{models.length !== 1 ? 's' : ''} with QC documentation and technical support.
               {types.includes('Conditional Knockout') ? ` ${geneName} floxed mice use loxP flanked alleles for Cre dependent tissue specific knockout.` : ''}
-              {types.includes('Humanized') ? ` ${geneName} humanized models carry the human gene sequence for translational research.` : ''}
+              {engrafted
+                ? ` ${engrafted.summary}`
+                : types.includes('Humanized') ? ` ${geneName} humanized models carry the human gene sequence for translational research.` : ''}
             </p>
 
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -825,7 +830,9 @@ export default async function GenePage({ params, searchParams }: Props) {
                 {types.includes('Knockout') && `A ${geneName} knockout mouse has the ${geneName} gene permanently inactivated, enabling loss of function studies. `}
                 {types.includes('Conditional Knockout') && `A ${geneName} conditional knockout (floxed) mouse carries loxP sites flanking a critical exon of ${geneName}, allowing Cre recombinase dependent deletion in specific tissues or at specific timepoints. `}
                 {types.includes('Knockin') && `${geneName} knockin models carry a precisely inserted sequence at the ${geneName} locus, useful for reporter, tag, or humanization studies. `}
-                {types.includes('Humanized') && `A ${geneName} humanized mouse replaces the mouse ${geneName} gene with the human ortholog for translational research and drug development. `}
+                {engrafted
+                  ? `${engrafted.description} `
+                  : types.includes('Humanized') && `A ${geneName} humanized mouse replaces the mouse ${geneName} gene with the human ortholog for translational research and drug development. `}
                 {types.includes('Transgenic') && `${geneName} transgenic models carry additional copies of the ${geneName} gene for overexpression studies. `}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>

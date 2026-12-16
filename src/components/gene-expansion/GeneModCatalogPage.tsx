@@ -22,6 +22,7 @@ import { citationNodes } from '@/lib/seo/citationSchema';
 import { organizationRef } from '@/lib/seo/organization';
 import { catalogModelsForSlug, slugDisplayLabel } from '@/lib/gene-expansion/catalogTypeMap';
 import { getPriorityGeneByMouseSymbol } from '@/data/priorityGenes';
+import { engraftedFamilyFor } from '@/lib/catalog/engraftedModels';
 
 const BASE_URL = 'https://www.genetargeting.com';
 
@@ -71,8 +72,11 @@ export default function GeneModCatalogPage({
   const models = catalogModelsForSlug(rawModels.map(cleanModel), modSlug, modCanon);
 
   const curated = getCuratedIntro(geneName);
-  const template = buildTemplateIntro({ gene: geneName, modCanonical: modCanon });
-  const rationale = rationaleForModTissue(modCanon, undefined);
+  // huHSC and huPBMC are engrafted lines, not genes: the gene templates would describe them as a
+  // human ortholog at "the huPBMC locus". See engraftedModels.ts.
+  const engrafted = engraftedFamilyFor(geneName);
+  const template = engrafted ? engrafted.description : buildTemplateIntro({ gene: geneName, modCanonical: modCanon });
+  const rationale = engrafted ? '' : rationaleForModTissue(modCanon, undefined);
   const modNote = getGeneModNote(geneName, modSlug);
   const faqs = buildTierGeneModFaqs({ gene: geneName, modLabel });
   const priority = getPriorityGeneByMouseSymbol(geneName);
@@ -193,21 +197,23 @@ export default function GeneModCatalogPage({
           </div>
         </section>
 
+        {modNote || rationale ? (
         <section style={{ background: '#f8f9fa', padding: '48px 20px' }}>
           <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
             <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0a253c', marginBottom: '12px' }}>
               {modNote ? `Designing a ${geneName} ${modLabel} allele` : 'Why this approach'}
             </h2>
             {modNote ? <p style={{ color: '#444', lineHeight: 1.85, marginBottom: '12px' }}>{modNote}</p> : null}
-            <p style={{ color: '#444', lineHeight: 1.85 }}>{rationale}</p>
+            {rationale ? <p style={{ color: '#444', lineHeight: 1.85 }}>{rationale}</p> : null}
           </div>
         </section>
+        ) : null}
 
         <section style={{ background: '#fff', padding: '48px 20px' }}>
           <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
             <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0a253c', marginBottom: '12px' }}>Pricing and quotes</h2>
             <p style={{ color: '#444', lineHeight: 1.85 }}>{catalogQuoteNote}</p>
-            <p style={{ color: '#444', lineHeight: 1.85, marginTop: '12px' }}>{generationQuoteNote}</p>
+            {engrafted ? null : <p style={{ color: '#444', lineHeight: 1.85, marginTop: '12px' }}>{generationQuoteNote}</p>}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '16px' }}>
               <Link href={`/order-catalog-models?gene=${encodeURIComponent(geneName)}`} style={{ display: 'inline-block', padding: '10px 18px', background: '#008080', color: '#fff', borderRadius: '4px', fontWeight: 700, textDecoration: 'none' }}>Order a catalog {geneName} model</Link>
               <Link href="/request-quote" style={{ display: 'inline-block', padding: '10px 18px', background: '#0a253c', color: '#fff', borderRadius: '4px', fontWeight: 700, textDecoration: 'none' }}>Request a model generation quote</Link>

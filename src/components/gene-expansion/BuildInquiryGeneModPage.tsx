@@ -13,25 +13,20 @@ import type { BuildInquiryPageContext } from '@/lib/gene-expansion/db';
 import { getSiblingBuildInquiryPages } from '@/lib/gene-expansion/db';
 import { buildPageCopy, hasRealHumanOrtholog } from '@/lib/gene-expansion/content';
 import GeneModAiAnswerLead from '@/components/gene-expansion/GeneModAiAnswerLead';
-import { buildTierGeneModFaqs } from '@/lib/seo/faqBuilders';
+import { buildTierGeneModFaqs, buildHumanizedBuildInquiryFaqs } from '@/lib/seo/faqBuilders';
 import { buildBuildInquirySchemaGraph } from '@/lib/gene-expansion/schema';
-const TESTIMONIALS = [
-  {
-    quote: 'Ingenious targeting laboratory delivered exactly the floxed allele we designed, with clear milestones and germline confirmed founders.',
-    name: 'Dr. Sarah Plumley',
-    institution: 'Academic research laboratory',
-  },
-  {
-    quote: 'The team translated our humanization requirements into a knockin strategy we could breed and phenotype on schedule.',
-    name: 'Dr. Michael Basson',
-    institution: 'Pharmaceutical research group',
-  },
-  {
-    quote: 'Clear communication on allele design and germline transmission made our conditional knockout program straightforward to execute.',
-    name: 'Dr. Grant Dunaief',
-    institution: 'Academic neuroscience laboratory',
-  },
-];
+import { getTestimonialById, formatAuthorWithCredentials, type Testimonial } from '@/data/verifiedTestimonials';
+
+/**
+ * Kristen Coughlin, 2026-12-16, item 8: the three quotes that used to sit here were not on the
+ * testimonials page, and two borrowed surnames of real clients. These are taken verbatim from
+ * src/data/verifiedTestimonials.ts, the source of https://www.genetargeting.com/testimonials/,
+ * chosen for design, knockin and strategy work. The page renders whichever of them still exist.
+ */
+const TESTIMONIAL_IDS = ['mirmira-chicago', 'roth-upenn', 'hussain-michigan'];
+const TESTIMONIALS: Testimonial[] = TESTIMONIAL_IDS.map((id) => getTestimonialById(id)).filter(
+  (t): t is Testimonial => Boolean(t),
+);
 
 export interface BuildInquiryGeneModPageProps {
   ctx: BuildInquiryPageContext;
@@ -40,7 +35,11 @@ export interface BuildInquiryGeneModPageProps {
 
 export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInquiryGeneModPageProps) {
   const { gene, modelType, page } = ctx;
-  const faqs = buildTierGeneModFaqs({ gene: gene.symbol, modLabel: modelType.display_name });
+  const isHumanized = modelType.slug === 'humanized';
+  // Kristen Coughlin, 2026-12-16, item 9: the humanized pages carry her four questions and answers.
+  const faqs = isHumanized
+    ? buildHumanizedBuildInquiryFaqs({ gene: gene.symbol, modLabel: modelType.display_name })
+    : buildTierGeneModFaqs({ gene: gene.symbol, modLabel: modelType.display_name });
   const relatedGenes = await getRelatedGenes(gene.symbol, 8);
   const siblings = await getSiblingBuildInquiryPages(gene.symbol, modSlug);
   const catalogModels = await getModelsByGene(gene.symbol);
@@ -54,7 +53,6 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
       return acc;
     }, {}),
   };
-  const copy = buildPageCopy(gene, modelType, tally);
   // Only match publications on a human symbol that is really one. The field
   // is the mouse symbol uppercased for almost every row, and matching on it
   // pulls in unrelated work: the gene "Pd" carries "PD", which collides with
@@ -64,6 +62,9 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
       Boolean,
     ) as string[],
   );
+  // Evidence of mouse work on this gene, for the one humanized sentence that claims it.
+  const characterized = pubs.length > 0 || tally.total >= 2;
+  const copy = buildPageCopy(gene, modelType, tally, characterized);
   const quoteHref = `/request-quote/?gene=${encodeURIComponent(gene.symbol)}&type=${encodeURIComponent(modSlug)}`;
 
   return (
@@ -115,6 +116,7 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
           modLabel={modelType.display_name}
           catalogCount={0}
           isBuildInquiry
+          isHumanized={isHumanized}
           humanSymbol={gene.human_ortholog_symbol || undefined}
           commonName={
             gene.synonyms.find((s) => s.trim().length > 0 && s.trim().length <= 40) ||
@@ -134,7 +136,7 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
             {copy.typeSpecificNote ? (
               <p style={{ color: '#444', lineHeight: 1.85, marginBottom: '16px' }}>{copy.typeSpecificNote}</p>
             ) : null}
-            <p style={{ color: '#444', lineHeight: 1.85 }}>{copy.timeline}</p>
+            {copy.timeline ? <p style={{ color: '#444', lineHeight: 1.85 }}>{copy.timeline}</p> : null}
           </div>
         </section>
 
@@ -159,9 +161,9 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
           <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
             <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0a253c', marginBottom: '20px' }}>What researchers say</h2>
             {TESTIMONIALS.map((t) => (
-              <blockquote key={t.name} style={{ margin: '0 0 24px', padding: '0 0 0 16px', borderLeft: '3px solid #008080' }}>
+              <blockquote key={t.id} style={{ margin: '0 0 24px', padding: '0 0 0 16px', borderLeft: '3px solid #008080' }}>
                 <p style={{ color: '#444', lineHeight: 1.75, fontStyle: 'italic', marginBottom: '8px' }}>&ldquo;{t.quote}&rdquo;</p>
-                <footer style={{ color: '#666', fontSize: '.9rem' }}>{t.name}, {t.institution}</footer>
+                <footer style={{ color: '#666', fontSize: '.9rem' }}>{formatAuthorWithCredentials(t)}, {t.affiliation}</footer>
               </blockquote>
             ))}
             {pubs.length > 0 ? (

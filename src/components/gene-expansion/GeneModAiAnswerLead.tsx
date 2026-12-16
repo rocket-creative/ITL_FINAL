@@ -1,3 +1,5 @@
+import { engraftedFamilyFor } from '@/lib/catalog/engraftedModels';
+
 /**
  * AEO lead for gene × model-type pages.
  * Question H2 + answer-first inventory sentence + three column fact strip.
@@ -10,6 +12,8 @@ export type GeneModAiAnswerLeadProps = {
   catalogCount: number;
   /** True when this page is a build_inquiry (no ready catalog SKU for this combo). */
   isBuildInquiry?: boolean;
+  /** Humanized build_inquiry pages carry Kristen Coughlin's 2026-12-16 wording. */
+  isHumanized?: boolean;
   humanSymbol?: string;
   commonName?: string;
 };
@@ -25,7 +29,7 @@ function entityLabel(geneSymbol: string, humanSymbol?: string, commonName?: stri
 }
 
 export function buildGeneModDirectAnswer(props: GeneModAiAnswerLeadProps): string {
-  const { geneSymbol, modLabel, catalogCount, isBuildInquiry, humanSymbol, commonName } = props;
+  const { geneSymbol, modLabel, catalogCount, isBuildInquiry, isHumanized, humanSymbol, commonName } = props;
   const entity = entityLabel(geneSymbol, humanSymbol, commonName);
   const modLower = modLabel.toLowerCase();
 
@@ -39,11 +43,29 @@ export function buildGeneModDirectAnswer(props: GeneModAiAnswerLeadProps): strin
   // United States QC is a claim about a model we generate. It must never be attached to a catalog
   // line. What a catalog line carries is documented germline transmission and health records, so
   // that is what the catalog branch says and all it says.
+  const engrafted = engraftedFamilyFor(geneSymbol);
+  if (engrafted && !isBuildInquiry && catalogCount > 0) {
+    // Engrafted lines carry no germline transmission claim: see engraftedModels.ts.
+    return (
+      `We have ${catalogCount} ${geneSymbol} mouse model${catalogCount === 1 ? '' : 's'} in the catalog. ` +
+      engrafted.summary
+    );
+  }
+
   if (!isBuildInquiry && catalogCount > 0) {
     return (
       `We have ${catalogCount} ${entity} ${modLower} mouse model${catalogCount === 1 ? '' : 's'} in the ` +
       `catalog. You can order one as it stands, or we can make a version built to your specification. ` +
       `Catalog lines come with documented germline transmission and documented health records.`
+    );
+  }
+
+  if (isHumanized) {
+    // Kristen Coughlin, 2026-12-16, item 3, her wording.
+    return (
+      `We currently have no ${entity} ${modLower} mouse lines in the catalog. However, we can make a ` +
+      `new line built to your specifications. Quotes come back within one business day. Models we ` +
+      `custom-make include a germline transmission guarantee and go through United States QC.`
     );
   }
 
@@ -67,7 +89,9 @@ export default function GeneModAiAnswerLead(props: GeneModAiAnswerLeadProps) {
   // Kristen Coughlin, 2026-12-02: "Documented Germline Transmission" beside "Model Generation On
   // Request" read as a model already made. On a page with nothing in stock it is a promise about
   // the line we would build, so it says when the documentation arrives.
-  const qcStandard = hasReadyStock
+  const qcStandard = engraftedFamilyFor(geneSymbol)
+    ? 'Immune system humanized by engraftment'
+    : hasReadyStock
     ? 'Germline transmission documented'
     : 'Germline transmission documented when we deliver';
 
