@@ -9,6 +9,7 @@
  *   catalog — ingenious targeting laboratory Catalog Number
  */
 
+import { quoteRoutingMode } from '@/lib/catalog/quoteRoutingPolicy';
 import OrderCatalogFormClient from './OrderCatalogFormClient';
 
 export default async function OrderInquiryCatalogModelsPage({
@@ -21,6 +22,7 @@ export default async function OrderInquiryCatalogModelsPage({
     <OrderCatalogFormClient
       initialModel={model ?? gene}
       initialCatalog={catalog}
+      serverRouting={quoteRoutingMode() === 'staging'}
     />
   );
 }
