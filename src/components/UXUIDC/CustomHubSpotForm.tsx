@@ -15,7 +15,7 @@
  */
 
 import { useState, useRef, useEffect, FormEvent, ChangeEvent } from 'react';
-import { submitToHubSpot, isValidEmail, isValidPhone } from '@/lib/hubspot';
+import { submitToHubSpot, isValidEmail, isValidPhone, type HubSpotSubmitResponse } from '@/lib/hubspot';
 
 export interface FormField {
   name: string;
@@ -102,6 +102,8 @@ interface CustomHubSpotFormProps {
   onSuccess?: () => void;
   /** Pre-fill form fields (e.g. from URL params) */
   initialValues?: Record<string, string>;
+  /** Optional transport for local previews. Other forms keep the existing submission path. */
+  submitOverride?: (payload: Record<string, string | string[]>) => Promise<HubSpotSubmitResponse>;
 }
 
 export default function CustomHubSpotForm({
@@ -114,6 +116,7 @@ export default function CustomHubSpotForm({
   className = '',
   onSuccess,
   initialValues,
+  submitOverride,
 }: CustomHubSpotFormProps) {
   const [formData, setFormData] = useState<Record<string, string | string[]>>(initialValues ?? {});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -263,7 +266,9 @@ export default function CustomHubSpotForm({
     });
 
     try {
-      const result = await submitToHubSpot(portalId, formGuid, payload);
+      const result = submitOverride
+        ? await submitOverride(payload)
+        : await submitToHubSpot(portalId, formGuid, payload);
 
       if (result.success) {
         onSuccess?.();
@@ -271,7 +276,7 @@ export default function CustomHubSpotForm({
         setFormData({});
       } else {
         setSubmitStatus('error');
-        console.error('HubSpot submission failed:', result.errors);
+        if (!submitOverride) console.error('HubSpot submission failed:', result.errors);
       }
     } catch (error) {
       setSubmitStatus('error');

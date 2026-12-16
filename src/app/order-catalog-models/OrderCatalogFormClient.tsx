@@ -171,9 +171,28 @@ const testimonials = [
 interface OrderCatalogFormClientProps {
   initialModel?: string;
   initialCatalog?: string;
+  quotePreview?: boolean;
 }
 
-export default function OrderCatalogFormClient({ initialModel, initialCatalog }: OrderCatalogFormClientProps) {
+export default function OrderCatalogFormClient({ initialModel, initialCatalog, quotePreview = false }: OrderCatalogFormClientProps) {
+  const [previewResult, setPreviewResult] = useState<string | null>(null);
+  async function previewQuote(payload: Record<string, string | string[]>) {
+    setPreviewResult(null);
+    const catalogNumber = typeof payload.catalog_number === 'string' ? payload.catalog_number : '';
+    const response = await fetch('/api/catalog/quote-preview/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ catalogNumber }),
+      cache: 'no-store',
+    });
+    if (!response.ok) return { success: false };
+    const result = await response.json();
+    if (result.mode !== 'preview' || result.emailSent !== false ||
+      !['standard_candidate', 'manual_review'].includes(result.route)) return { success: false };
+    setPreviewResult(`${result.route === 'standard_candidate' ? 'Standard quote candidate' : 'Manual review'} (${result.reason}). No inquiry or email sent.`);
+    return { success: true };
+  }
+
   const [showCatalogSearch, setShowCatalogSearch] = useState(false);
   const initialValues = (initialModel || initialCatalog)
     ? { strain_name: initialModel ?? '', catalog_number: initialCatalog ?? '' }
@@ -398,14 +417,18 @@ export default function OrderCatalogFormClient({ initialModel, initialCatalog }:
                       </button>
                     </div>
                   )}
+                  {quotePreview && <p className="mb-4 text-sm font-medium" role="status">
+                    {previewResult ?? 'Local quote preview. Use fictional contact details; this does not submit an inquiry.'}
+                  </p>}
                   <CustomHubSpotForm
                     portalId="3977953"
                     formGuid="33db5512-e78d-493c-be5b-ebc4e82cfc51"
                     fields={fallbackFields}
-                    submitButtonText="Submit Order Inquiry"
-                    successMessage="Thank you! We'll contact you within 1 business day with availability and pricing."
+                    submitButtonText={quotePreview ? "Preview Quote Routing" : "Submit Order Inquiry"}
+                    submitOverride={quotePreview ? previewQuote : undefined}
+                    successMessage={quotePreview ? "Routing preview complete. No inquiry or email sent." : "Thank you! We'll contact you within 1 business day with availability and pricing."}
                     initialValues={initialValues}
-                    onSuccess={() => {
+                    onSuccess={quotePreview ? undefined : () => {
                       window.location.assign(ORDER_CATALOG_THANK_YOU);
                     }}
                   />

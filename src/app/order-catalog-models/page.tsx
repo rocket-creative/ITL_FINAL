@@ -9,6 +9,7 @@
  *   catalog — ingenious targeting laboratory Catalog Number
  */
 
+import { isCatalogQuotePreviewEnabled } from '@/lib/catalog/quotePreviewMode';
 import OrderCatalogFormClient from './OrderCatalogFormClient';
 
 export default async function OrderInquiryCatalogModelsPage({
@@ -21,6 +22,7 @@ export default async function OrderInquiryCatalogModelsPage({
     <OrderCatalogFormClient
       initialModel={model ?? gene}
       initialCatalog={catalog}
+      quotePreview={isCatalogQuotePreviewEnabled()}
     />
   );
 }
