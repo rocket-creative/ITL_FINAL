@@ -8,7 +8,7 @@
  * No more loading 14k rows client-side. Fast, SEO-friendly, scalable.
  */
 
-import { Fragment, useState, useEffect, useCallback, useRef } from 'react';
+import { Fragment, useState, useEffect, useCallback, useRef, useId } from 'react';
 import Link from 'next/link';
 import { availabilityColor, availabilityLabel, availabilityShortLabel, isDeveloping, isLive } from '@/lib/catalog/availability';
 import { modelTypeAbbrev } from '@/lib/catalog/modelType';
@@ -65,6 +65,8 @@ export function CatalogSearch({
   const [error, setError]                   = useState<string | null>(null);
   const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'live' | 'sperm' | 'embryo' | 'developing'>('all');
   const searchInputRef                      = useRef<HTMLInputElement>(null);
+  // Unique per instance: several pages render more than one CatalogSearch.
+  const searchInputId                       = `catalog-search-${useId().replace(/:/g, '')}`;
   const debounceRef                         = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const filteredResults = results.filter((m) => {
@@ -168,11 +170,18 @@ export function CatalogSearch({
       )}
 
       {/* Search Form */}
-      <form onSubmit={handleSearch} style={{ marginBottom: hasSearched ? '24px' : '0' }}>
+      <form role="search" onSubmit={handleSearch} style={{ marginBottom: hasSearched ? '24px' : '0' }}>
+        <label
+          htmlFor={searchInputId}
+          style={{ display: 'block', maxWidth: compact ? '100%' : '700px', margin: '0 auto 8px', fontSize: compact ? '.85rem' : '.9rem', fontWeight: 600, color: '#0a253c', textAlign: 'left' }}
+        >
+          Search mouse models
+        </label>
         <div style={{ display: 'flex', gap: '12px', maxWidth: compact ? '100%' : '700px', margin: '0 auto' }}>
           <div style={{ flex: 1, position: 'relative' }}>
             <input
               ref={searchInputRef}
+              id={searchInputId}
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -191,9 +200,9 @@ export function CatalogSearch({
               onBlur={(e)  => { e.target.style.borderColor = '#e0e0e0'; e.target.style.boxShadow = 'none'; }}
             />
             {isSearching ? (
-              <div style={{ position: 'absolute', right: compact ? '12px' : '16px', top: '50%', transform: 'translateY(-50%)', width: compact ? '18px' : '20px', height: compact ? '18px' : '20px', border: '2px solid #e0e0e0', borderTop: '2px solid #008080', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
+              <div aria-hidden="true" style={{ position: 'absolute', right: compact ? '12px' : '16px', top: '50%', transform: 'translateY(-50%)', width: compact ? '18px' : '20px', height: compact ? '18px' : '20px', border: '2px solid #e0e0e0', borderTop: '2px solid #008080', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
             ) : (
-              <svg style={{ position: 'absolute', right: compact ? '12px' : '16px', top: '50%', transform: 'translateY(-50%)', width: compact ? '18px' : '22px', height: compact ? '18px' : '22px', color: '#999' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" focusable="false" style={{ position: 'absolute', right: compact ? '12px' : '16px', top: '50%', transform: 'translateY(-50%)', width: compact ? '18px' : '22px', height: compact ? '18px' : '22px', color: '#999' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             )}
@@ -204,7 +213,7 @@ export function CatalogSearch({
               onMouseOut={(e)  => { e.currentTarget.style.background = '#008080'; e.currentTarget.style.transform = 'translateY(0)'; }}
             >
               Search
-              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </button>
@@ -242,7 +251,7 @@ export function CatalogSearch({
             {searchTerm && (
               <button onClick={clearSearch} style={{ padding: '6px 12px', background: '#f0f0f0', color: '#666', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '.85rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 Clear
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" focusable="false" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
