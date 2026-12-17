@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { searchSiteIndex } from '@/lib/search/siteIndex';
+import { searchHumanizedPages } from '@/lib/search/humanizedPages';
 import { checkRateLimit } from '@/lib/search/rateLimit';
 import { catalogNumberCanonical, normalizeCatalogQuery } from '@/lib/catalog/catalogQuery';
 import { supabase } from '@/lib/catalog/supabaseClient';
@@ -302,12 +303,18 @@ export async function GET(request: NextRequest) {
     const catalogGeneSet = new Set(catalogGenesArr);
     const parsed = parseQuery(query, catalogGenesArr);
 
-    const [catalogHits, siteResults] = await Promise.all([
+    const [catalogHits, humanizedPages] = await Promise.all([
       mergedCatalogResults(catalogQuery, parsed, catalogCap),
-      Promise.resolve(searchSiteIndex(query, SITE_MAX_RESULTS, { parsed })),
+      searchHumanizedPages(parsed).catch(() => []),
     ]);
 
-    const bestBet = composeBestBet(parsed, catalogGeneSet);
+    const siteResults = [...humanizedPages, ...searchSiteIndex(query, SITE_MAX_RESULTS, { parsed })]
+      .slice(0, SITE_MAX_RESULTS);
+    // Keep verified Humanized pages in site results instead of duplicating
+    // them as synthetic recommendations under Catalog Models.
+    const bestBet = parsed.modificationTypes[0] === 'Humanized' && humanizedPages.length
+      ? null
+      : composeBestBet(parsed, catalogGeneSet);
 
     const catalogFinal: CatalogPayload[] = [];
     if (bestBet) catalogFinal.push(bestBet);
