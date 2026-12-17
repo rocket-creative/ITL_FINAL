@@ -78,7 +78,7 @@ export default function GeneModCatalogPage({
   const template = engrafted ? engrafted.description : buildTemplateIntro({ gene: geneName, modCanonical: modCanon });
   const rationale = engrafted ? '' : rationaleForModTissue(modCanon, undefined);
   const modNote = getGeneModNote(geneName, modSlug);
-  const faqs = buildTierGeneModFaqs({ gene: geneName, modLabel });
+  const faqs = buildTierGeneModFaqs({ gene: geneName, modLabel, catalogCopy: true });
   const priority = getPriorityGeneByMouseSymbol(geneName);
   const commonName = priority?.aliases?.find(
     (a) => a.trim() && a.toLowerCase() !== geneName.toLowerCase() && a.toLowerCase() !== (priority.humanSymbol || '').toLowerCase(),

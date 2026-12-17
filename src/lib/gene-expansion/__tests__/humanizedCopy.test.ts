@@ -30,11 +30,13 @@ describe('humanized build_inquiry copy', () => {
     const c = buildPageCopy(gene, humanized, tally, true);
     const all = c.bodyParagraphs.join(' ');
     expect(c.heroIntro).toContain('2,800+ custom mouse model projects');
-    expect(c.heroIntro).toContain('catalog of over 18,000');
-    expect(c.geneFraming).toContain('what we already have in the catalog, or what we could custom make');
+    expect(c.heroIntro).toContain('catalog of over 18,000 ready-made or in-production');
+    expect(c.geneFraming).toContain('what we already have in the catalog, or what we could custom-make');
     expect(c.viabilityNote).toMatch(/^Trex1 has been extensively characterized in murine models\./);
-    expect(c.alleleGap).toContain('If you have a design in mind that is not in the catalog, we can custom make the line.');
+    expect(c.alleleGap).toContain('If you have a design in mind that is not in the catalog, we can custom-make the line.');
     expect(c.modificationRationale).toContain('genomic replacement at the endogenous murine locus');
+    expect(c.modificationRationale).toContain('reach out to us to discuss strategy options for your gene of interest.');
+    expect(c.modificationRationale).not.toContain('document the junctions');
     expect(c.timeline).toBe('');
     expect(all).not.toContain('Every quote includes milestones');
   });
@@ -43,16 +45,31 @@ describe('humanized build_inquiry copy', () => {
     expect(buildPageCopy(gene, humanized, tally, false).viabilityNote).not.toContain('extensively characterized');
   });
 
-  it('leaves other modification pages as they were', () => {
+  it('updates the generic catalog statement without changing other modification timelines', () => {
     const c = buildPageCopy(gene, knockout, tally, true);
     expect(c.timeline).toContain('Every quote includes milestones');
-    expect(c.heroIntro).not.toContain('18,000');
+    expect(c.heroIntro).toContain('18,000 ready-made or in-production');
+  });
+
+  it.each(['hPD-1', 'hPD-L1', 'h4-1BB', 'hCTLA-4', 'H2-K1', 'Nkx3-1', 'HLA'])('uses the revised availability FAQ for the %s catalog hub', (symbol) => {
+    const [first] = buildTierGeneModFaqs({ gene: symbol, modLabel: 'mouse model', catalogCopy: true });
+    expect(first.question).toBe(`What ${symbol} mouse models are available?`);
+    expect(first.answer).toContain(`off-the-shelf ${symbol} lines`);
+    expect(first.answer).toContain('Please inquire to discuss your specific project goals.');
+    expect(first.answer).not.toContain('we ship from what we have');
+  });
+
+  it('does not replace the engrafted FAQ', () => {
+    const [approved] = buildTierGeneModFaqs({ gene: 'huHSC', modLabel: 'Humanized' });
+    const [catalog] = buildTierGeneModFaqs({ gene: 'huHSC', modLabel: 'Humanized', catalogCopy: true });
+    expect(catalog).toEqual(approved);
   });
 
   it('answer lead and questions', () => {
     const lead = buildGeneModDirectAnswer({ geneSymbol: 'Trex1', modLabel: 'Humanized', catalogCount: 0, isBuildInquiry: true, isHumanized: true });
     expect(lead).toBe('We currently have no Trex1 humanized mouse lines in the catalog. However, we can make a new line built to your specifications. Quotes come back within one business day. Models we custom-make include a germline transmission guarantee and go through United States QC.');
     const faqs = buildHumanizedBuildInquiryFaqs({ gene: 'Trex1', modLabel: 'Humanized' });
+    expect(faqs[0].answer).toContain('Please inquire to discuss your specific project goals.');
     expect(faqs.map((f) => f.question)).toEqual([
       'What Trex1 humanized mouse models are available?',
       'Which Cre driver line is best for my conditional experiments?',

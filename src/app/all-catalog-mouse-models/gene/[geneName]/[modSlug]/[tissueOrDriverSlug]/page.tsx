@@ -123,6 +123,7 @@ export default async function GeneModContextTierPage({ params }: Props) {
   const rationale = rationaleForModTissue(modCanon, tissueKey);
   const modNote = getGeneModNote(geneName, modSlug);
   const faqs = buildTierGeneModFaqs({
+    catalogCopy: true,
     gene: geneName,
     modLabel: modCanon,
     tissueOrDriver: tissueOrDriverSlug,

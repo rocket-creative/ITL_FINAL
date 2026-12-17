@@ -27,8 +27,6 @@ const PROHIBITED_TERMS = [
   'revolutionary',
 ];
 
-const HYPHEN_IN_PROSE = /(?<![/\w])[\w]+-[\w]+(?![/\w])/;
-
 function checkBannedCustom(text: string, field: string, errors: string[]) {
   if (/\bcustom\b/i.test(text)) {
     errors.push(`${field}: contains banned word "custom"`);
@@ -66,7 +64,9 @@ function checkProhibited(text: string, field: string, errors: string[]) {
 /** Prose hyphens: allow URLs, slugs in paths, gene symbols with hyphens rare, flag word-word patterns. */
 function checkProseHyphens(text: string, field: string, errors: string[]) {
   if (text.includes('http') || text.includes('/all-catalog')) return;
-  const matches = text.match(/\b[a-z]+-[a-z]+\b/gi);
+  const approved = new Set(['ready-made', 'in-production', 'custom-make', 'off-the-shelf', 'knock-in', 'peer-reviewed', 'off-target', 'non-target', 'study-ready']);
+  const matches = (text.match(/\b[a-z]+(?:-[a-z]+)+\b/gi) ?? [])
+    .filter((word) => !approved.has(word.toLowerCase()));
   if (matches?.length) {
     errors.push(`${field}: hyphen in prose (${matches.slice(0, 3).join(', ')})`);
   }

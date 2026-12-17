@@ -6,6 +6,7 @@
 
 import { cache } from 'react';
 import { catalogNumberCanonical, normalizeCatalogQuery } from './catalogQuery';
+import { publicCatalogDescription } from './publicCatalogDescription';
 import { supabase, type CatalogRow } from './supabaseClient';
 import { canonicalGeneFor, catalogGeneNamesFor, isAliasedGeneName } from './geneAliases';
 import { tier4GenerateStaticParams } from '@/data/seoKeywords';
@@ -44,7 +45,7 @@ function toModel(row: CatalogRow): ServerCatalogModel {
     category:      row.category,
     availability:  row.availability,
     catalogNumber: row.itl_catalog_number,
-    description:   row.description ?? '',
+    description:   publicCatalogDescription(row.gene_name, row.description),
   };
 }
 

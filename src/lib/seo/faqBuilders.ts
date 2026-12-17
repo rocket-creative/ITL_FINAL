@@ -34,10 +34,14 @@ export function buildTierGeneModFaqs(params: {
   gene: string;
   modLabel: string;
   tissueOrDriver?: string;
+  catalogCopy?: boolean;
 }): FaqItem[] {
-  const { gene, modLabel, tissueOrDriver } = params;
+  const { gene, modLabel, tissueOrDriver, catalogCopy } = params;
   const engrafted = engraftedFamilyFor(gene);
   if (engrafted) return engraftedFaqs(engrafted);
+  if (catalogCopy) {
+    return buildCatalogFaqs({ gene, modLabel, tissueOrDriver });
+  }
   const ctx = tissueOrDriver ? `${tissueOrDriver.replace(/-/g, ' ')} focused ` : '';
   return [
     {
@@ -59,6 +63,27 @@ export function buildTierGeneModFaqs(params: {
   ];
 }
 
+/** Use the editor's structure on catalog pages without making humanized-only
+ * statements or assuming a Cre plan for every product. */
+function buildCatalogFaqs({ gene, modLabel, tissueOrDriver }: {
+  gene: string; modLabel: string; tissueOrDriver?: string;
+}): FaqItem[] {
+  const approved = buildHumanizedBuildInquiryFaqs({ gene, modLabel });
+  const label = /^mouse model$/i.test(modLabel) ? gene : `${gene} ${modLabel.toLowerCase()}`;
+  const availability = {
+    ...approved[0],
+    answer: tissueOrDriver
+      ? approved[0].answer.replace('currently in our repository', 'matching the criteria for this page')
+      : approved[0].answer,
+  };
+  const quoted = {
+    question: `How do I request a quote for a ${label} model?`,
+    answer: 'Click the Inquire button on any listing or submit your project details through our quote form. Include the catalog number if you have one, your scientific goals, and your estimated cohort size so we can discuss availability, pricing, and next steps.',
+  };
+  const conditional = /conditional|cre/i.test(modLabel);
+  return [availability, ...(conditional ? [approved[1]] : []), approved[2], quoted];
+}
+
 /**
  * Kristen Coughlin, 2026-12-16, item 9: the questions and answers for the humanized gene pages
  * that have no catalog line for the combination (the Trex1 humanized page and every page built
@@ -66,11 +91,12 @@ export function buildTierGeneModFaqs(params: {
  */
 export function buildHumanizedBuildInquiryFaqs(params: { gene: string; modLabel: string }): FaqItem[] {
   const { gene, modLabel } = params;
-  const mod = modLabel.toLowerCase();
+  const mod = /^mouse model$/i.test(modLabel) ? '' : modLabel.toLowerCase();
+  const label = mod ? `${gene} ${mod}` : gene;
   return [
     {
-      question: `What ${gene} ${mod} mouse models are available?`,
-      answer: `Any off-the-shelf ${gene} ${mod} lines currently in our repository are listed on this page. If your experimental design requires a specific allele design not available in our catalog, we offer custom model generation.`,
+      question: `What ${label} mouse models are available?`,
+      answer: `Any off-the-shelf ${label} lines currently in our repository are listed on this page. If your experiments require a specific allele design that is not available in our catalog, we offer custom model generation. Please inquire to discuss your specific project goals.`,
     },
     {
       question: 'Which Cre driver line is best for my conditional experiments?',

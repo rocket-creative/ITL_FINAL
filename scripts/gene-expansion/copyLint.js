@@ -37,7 +37,9 @@ function checkProhibited(text, field, errors) {
 
 function checkProseHyphens(text, field, errors) {
   if (text.includes('http') || text.includes('/all-catalog')) return;
-  const matches = text.match(/\b[a-z]+-[a-z]+\b/gi);
+  const approved = new Set(['ready-made', 'in-production', 'custom-make', 'off-the-shelf', 'knock-in', 'peer-reviewed', 'off-target', 'non-target', 'study-ready']);
+  const matches = (text.match(/\b[a-z]+(?:-[a-z]+)+\b/gi) ?? [])
+    .filter((word) => !approved.has(word.toLowerCase()));
   if (matches?.length) {
     errors.push(`${field}: hyphen in prose (${matches.slice(0, 3).join(', ')})`);
   }

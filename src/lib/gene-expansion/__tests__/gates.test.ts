@@ -63,6 +63,17 @@ describe('copy lint', () => {
     expect(r.pass).toBe(true);
   });
 
+  it('accepts approved compound terms without allowing arbitrary hyphenated claims', () => {
+    const input = {
+      title: 'Trp53 Humanized mouse | ingenious targeting laboratory',
+      h1: 'Trp53 Humanized Mouse',
+      headings: [],
+      bodyParagraphs: ['Browse ready-made or in-production lines, or inquire about an off-the-shelf model.'],
+    };
+    expect(lintBuildInquiryCopy(input).pass).toBe(true);
+    expect(lintBuildInquiryCopy({ ...input, bodyParagraphs: ['A miracle-product.'] }).pass).toBe(false);
+  });
+
   it('fails generated in h1', () => {
     const r = lintBuildInquiryCopy({
       title: 'Trp53 Knockout mouse | ingenious targeting laboratory',

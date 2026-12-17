@@ -14,6 +14,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { catalogNumberCanonical, normalizeCatalogQuery } from '@/lib/catalog/catalogQuery';
+import { publicCatalogDescription } from '@/lib/catalog/publicCatalogDescription';
 import { supabase, type CatalogRow, type CatalogStats } from '@/lib/catalog/supabaseClient';
 
 export const dynamic   = 'force-dynamic';
@@ -72,7 +73,7 @@ async function searchCatalog(query: string, limit: number): Promise<NextResponse
             category: r.category,
             availability: r.availability,
             catalogNumber: r.itl_catalog_number,
-            description: r.description ?? '',
+            description: publicCatalogDescription(r.gene_name, r.description),
           })),
           total: data.length,
         },
@@ -131,7 +132,7 @@ async function searchCatalog(query: string, limit: number): Promise<NextResponse
     category:      r.category,
     availability:  r.availability,
     catalogNumber: r.itl_catalog_number,
-    description:   r.description ?? '',
+    description:   publicCatalogDescription(r.gene_name, r.description),
   }));
 
   return NextResponse.json({ models, total: models.length }, { headers: cache1m });

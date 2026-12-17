@@ -273,6 +273,7 @@ export default async function GenePage({ params, searchParams }: Props) {
   // Google's structured data policy prohibits. Render these and mark them up
   // from the same array so the two can never drift apart again.
   const hubFaqs = buildTierGeneModFaqs({
+    catalogCopy: true,
     gene: geneName,
     modLabel: types[0] || 'mouse model',
   });
