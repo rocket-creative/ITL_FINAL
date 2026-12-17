@@ -276,14 +276,20 @@ export const MODIFICATION_PATTERNS: readonly ModificationPattern[] = [
   },
   {
     match:
-      /\b(humanized|gene\s*replacement|domain[\s-]?humanized|partial[\s-]?humanized|full[\s-]?humanization|hu[\s-]?(pd1|pdl1|ctla4|lag3|tim3))\b/i,
+      /\b(humaniz(?:e|ed|ation)|gene\s*replacement|domain[\s-]?humanized|partial[\s-]?humanized|full[\s-]?humanization|hu[\s-]?(pd1|pdl1|ctla4|lag3|tim3))\b/i,
     canonicalModelType: 'Humanized',
     fallbackPage: '/humanized-mouse-models',
     modifiers: ['humanized'],
   },
   {
+    match: /\bover[\s-]?express(?:ion|ed|ing|es)?\b/i,
+    canonicalModelType: 'Transgenic',
+    fallbackPage: '/transgenic-mouse-service',
+    modifiers: ['overexpression'],
+  },
+  {
     match:
-      /\b(transgenic|bac\s*transgenic|random\s*integration|overexpression|\bhprt\b|\bh11\b|\bcol1a1\b)\b/i,
+      /\b(transgenic|bac\s*transgenic|random\s*integration|\bhprt\b|\bh11\b|\bcol1a1\b)\b/i,
     canonicalModelType: 'Transgenic',
     fallbackPage: '/transgenic-mouse-service',
     modifiers: ['transgenic'],

@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { searchSiteIndex } from '@/lib/search/siteIndex';
 import { searchHumanizedPages } from '@/lib/search/humanizedPages';
+import { catalogTargetIntent, catalogTargetScore, hasCatalogCategory } from '@/lib/search/catalogTargetMatch';
 import { checkRateLimit } from '@/lib/search/rateLimit';
 import { catalogNumberCanonical, normalizeCatalogQuery } from '@/lib/catalog/catalogQuery';
 import { supabase } from '@/lib/catalog/supabaseClient';
@@ -47,15 +48,23 @@ type DbCatalogRow = {
   model_type: string | null;
   availability: string | null;
   itl_catalog_number: string | null;
+  category?: string | null;
 };
 
-function rowToCatalogPayload(r: DbCatalogRow): CatalogPayload {
+function rowToCatalogPayload(r: DbCatalogRow, showModel = false): CatalogPayload {
   const gene = r.gene_name || r.model_abbreviation || '';
   return {
     id: String(r.id),
-    title: gene,
+    title: showModel ? r.model_abbreviation?.trim() || gene : gene,
     url: `/all-catalog-mouse-models/gene/${encodeURIComponent(gene)}`,
-    subtitle: [r.model_type, r.availability].filter(Boolean).join(' · ') || undefined,
+    subtitle: [
+      showModel ? r.itl_catalog_number : null,
+      r.model_type,
+      showModel && hasCatalogCategory(r, 'overexpression') ? 'Overexpression' : null,
+      showModel && r.model_type?.toLowerCase() !== 'humanized' && hasCatalogCategory(r, 'target-humanized')
+        ? 'Target-Humanized' : null,
+      r.availability,
+    ].filter(Boolean).join(' · ') || undefined,
   };
 }
 
@@ -218,7 +227,7 @@ async function mergedCatalogResults(
       .ilike('itl_catalog_number', canonical)
       .limit(limit);
     pushRows((data ?? []) as DbCatalogRow[]);
-    if (rows.length > 0) return rows.slice(0, limit).map(rowToCatalogPayload);
+    if (rows.length > 0) return rows.slice(0, limit).map(row => rowToCatalogPayload(row));
   }
 
   const catNum = catalogNumberDigits(rawQuery);
@@ -233,6 +242,29 @@ async function mergedCatalogResults(
       .order('gene_name')
       .limit(limit);
     pushRows((data ?? []) as DbCatalogRow[]);
+  }
+
+  const target = catalogTargetIntent(parsed);
+  const targetedIds = new Set<number>();
+  if (target && rows.length === 0) {
+    // Validated single alphanumeric symbol only. Keep the wider lookup bounded.
+    const { gene: symbol, intent } = target;
+    let query = supabase.from('catalog_models').select(`${ROW_FIELDS},category`)
+      .or(`gene_name.ilike.${symbol},gene_name.ilike.h${symbol},model_abbreviation.ilike.%${symbol}%`)
+      .order('id').limit(150);
+    if (intent === 'overexpression') query = query.ilike('category', '%Overexpression%');
+    const { data, error } = await query;
+    if (!error && data) {
+      const matched = (data as DbCatalogRow[])
+        .map(row => ({ row, score: catalogTargetScore(row, symbol, intent) }))
+        .filter(hit => hit.score > 0)
+        .sort((a, b) => b.score - a.score);
+      for (const { row } of matched) targetedIds.add(row.id);
+      pushRows(matched.map(hit => hit.row));
+      // Explicit overexpression is a category, not a model type. Don't
+      // substitute unrelated catalog rows if the tag-based lookup has no hit.
+      if (intent === 'overexpression') return rows.map(row => rowToCatalogPayload(row, true));
+    }
   }
 
   const gene = parsed.geneCandidates[0];
@@ -259,7 +291,7 @@ async function mergedCatalogResults(
     pushRows(more);
   }
 
-  return rows.slice(0, limit).map(rowToCatalogPayload);
+  return rows.slice(0, limit).map(row => rowToCatalogPayload(row, targetedIds.has(row.id)));
 }
 
 export async function GET(request: NextRequest) {
@@ -312,7 +344,8 @@ export async function GET(request: NextRequest) {
       .slice(0, SITE_MAX_RESULTS);
     // Keep verified Humanized pages in site results instead of duplicating
     // them as synthetic recommendations under Catalog Models.
-    const bestBet = parsed.modificationTypes[0] === 'Humanized' && humanizedPages.length
+    const bestBet = parsed.modifiers.includes('overexpression') ||
+      (parsed.modificationTypes[0] === 'Humanized' && humanizedPages.length)
       ? null
       : composeBestBet(parsed, catalogGeneSet);
 
