@@ -37,7 +37,8 @@ describe('direct Humanized site search results', () => {
       expect(result[0]).toMatchObject({
         title: 'Trex1 Humanized',
         url: '/all-catalog-mouse-models/gene/Trex1/humanized/',
-        category: 'Custom inquiry · Not in catalog',
+        category: 'Humanized model options',
+        description: 'Check availability, explore custom options, and request a quote.',
       });
     },
   );

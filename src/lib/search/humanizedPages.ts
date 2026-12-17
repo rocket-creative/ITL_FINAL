@@ -45,10 +45,10 @@ export async function searchHumanizedPages(parsed: ParsedQuery): Promise<SiteInd
     return {
       title: `${gene} Humanized`,
       url: `/all-catalog-mouse-models/gene/${encodeURIComponent(gene)}/humanized/`,
-      category: catalogBacked ? 'Humanized catalog pages' : 'Custom inquiry · Not in catalog',
+      category: catalogBacked ? 'Humanized catalog pages' : 'Humanized model options',
       description: catalogBacked
-        ? 'View the Humanized page for catalog details.'
-        : 'No Humanized listing for this gene in the catalog. View the custom inquiry page.',
+        ? 'Check catalog availability and request a quote.'
+        : 'Check availability, explore custom options, and request a quote.',
     };
   }));
   return results.filter((result): result is SiteIndexEntry => result !== null);
