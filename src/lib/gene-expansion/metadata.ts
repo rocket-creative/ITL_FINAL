@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import type { GeneRow, ModelTypeRow } from './db';
 import { lintBuildInquiryCopy, shouldForceNoindex } from './copyLint';
 import { buildPageCopy } from './content';
+import { titleParts } from './catalogTypeMap';
 
 const BASE_URL = 'https://www.genetargeting.com';
 const BRAND = 'ingenious targeting laboratory';
@@ -16,9 +17,10 @@ export function buildBuildInquiryMetadata(
   dbIndexable: boolean,
 ): Metadata {
   const copy = buildPageCopy(gene, modelType);
+  const { phrase, noun } = titleParts(modelType.slug, modelType.display_name);
   // Bare title; root layout template appends the brand.
-  const title = `${gene.symbol} ${modelType.display_name} mouse`;
-  const description = `${gene.symbol} ${modelType.display_name.toLowerCase()} mice designed and delivered by ${BRAND}. Quote in 24 hours. Since 1998, 2,800+ projects and 800+ publications.`;
+  const title = `${gene.symbol} ${phrase} ${noun === 'Mouse' ? 'mouse' : noun}`;
+  const description = `${gene.symbol} ${phrase.toLowerCase()} mice designed and delivered by ${BRAND}. Quote in 24 hours. Since 1998, 2,800+ projects and 800+ publications.`;
   const canonical = `${BASE_URL}/all-catalog-mouse-models/gene/${encodeURIComponent(gene.symbol)}/${modelType.slug}/`;
   const brandedTitle = `${title} | ${BRAND}`;
 
@@ -61,7 +63,8 @@ export function effectiveIndexable(
   const copy = buildPageCopy(gene, modelType);
   // Must mirror buildBuildInquiryMetadata exactly, branded title included,
   // or this helper disagrees with the robots tag actually emitted.
-  const brandedTitle = `${gene.symbol} ${modelType.display_name} mouse | ${BRAND}`;
+  const { phrase, noun } = titleParts(modelType.slug, modelType.display_name);
+  const brandedTitle = `${gene.symbol} ${phrase} ${noun === 'Mouse' ? 'mouse' : noun} | ${BRAND}`;
   const lint = lintBuildInquiryCopy({
     title: brandedTitle,
     h1: copy.h1,

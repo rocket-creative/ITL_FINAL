@@ -88,6 +88,19 @@ export const CURATED_GENE_ALIASES: Readonly<Record<string, readonly string[]>> =
     'hAPOE4/hAppNL',
     'hCD3EDG/Apoe',
   ],
+
+  // Human orthologue symbols that differ from the mouse symbol.
+  //
+  // Unlike the entries above, these are not raw catalog `gene_name` values —
+  // no catalog row is named "Tp53" — so they contribute no inventory. They are
+  // here for the redirect: the p53 family is the one place where the human and
+  // mouse symbols diverge by more than capitalisation, and /gene/Tp53/ and
+  // /gene/TP53/ both 404ed while /gene/Trp53/ served a full page. Anyone
+  // searching the human symbol, which is what most people type, found nothing.
+  // Listing them sends those URLs to the mouse page with a 301 instead.
+  Trp53: ['Tp53'],
+  Trp63: ['Tp63'],
+  Trp73: ['Tp73'],
 };
 
 /**

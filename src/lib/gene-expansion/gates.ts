@@ -33,6 +33,20 @@ function passesGainOfFunctionGate(gene: GeneRow): boolean {
   if (gene.disease_associated) return true;
   const profile = gene.expression_profile as { gain_of_function?: boolean } | null;
   if (profile?.gain_of_function) return true;
+  // A well studied locus also qualifies.
+  //
+  // The three conditions above all read fields that are mostly 'unknown' or
+  // false in the gene table, so the gate was failing genes whose overexpression
+  // models are routine requests: Il6, Tnf and Vegfa are all marked
+  // disease_associated = false with expression_specificity = 'unknown', and all
+  // three were noindex. The gate was not too strict in its logic; it was asking
+  // for data the table does not carry.
+  //
+  // A human ortholog plus published alleles at the locus is the evidence we do
+  // have that the gene is real, studied, and worth a page. It is deliberately
+  // narrower than "any gene": a locus with no alleles on record still fails,
+  // and the separate thinness gate still requires two data signals.
+  if (gene.has_human_ortholog && gene.existing_allele_count > 0) return true;
   return false;
 }
 

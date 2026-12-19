@@ -133,3 +133,81 @@ export function describeEvidence(model: HumanizedModel): string {
   if (tissues) parts.push(`${tissues} ${tissues === 1 ? 'tissue' : 'tissues'}`);
   return parts.join(', ');
 }
+
+/**
+ * Gene symbol → validated strain pages.
+ *
+ * The strain records name their target inconsistently, because the field was
+ * parsed from supplier nomenclature: `geneSymbol` is sometimes the mouse symbol
+ * ("Fgfr3"), sometimes the human one ("TLR8"), and sometimes the strain name
+ * itself ("hIL4/hIL4R"). Each record therefore contributes several candidate
+ * symbols, normalised to upper case with the humanisation prefix and any
+ * variant suffix stripped.
+ *
+ * Matching is exact on the normalised token, never fuzzy. "Il4ra" does not
+ * match the strain token "IL4R", so that link is simply not drawn. A missing
+ * link costs a click; a wrong one sends a buyer to the wrong strain's data.
+ */
+function geneTokens(model: HumanizedModel): string[] {
+  const out = new Set<string>();
+  const add = (raw: string | null | undefined) => {
+    if (!raw) return;
+    for (const part of raw.split(/[/,]/)) {
+      let t = part.trim();
+      if (!t) continue;
+      // Drop a point-mutation or variant suffix: hFGFR3-G380R -> FGFR3.
+      t = t.replace(/-[A-Z]?\d+[A-Z]?(?:-[A-Z0-9]+)?$/i, '');
+      // Drop a disambiguating numeral the catalogue adds: hCD20(2) -> CD20.
+      t = t.replace(/\s*\(\d+\)$/, '');
+      // Drop the humanisation prefix: hIL4 -> IL4, mIL6R -> IL6R.
+      t = t.replace(/^[hm](?=[A-Z])/, '');
+      t = t.replace(/[^A-Za-z0-9]/g, '');
+      if (t.length >= 2) out.add(t.toUpperCase());
+    }
+  };
+  add(model.geneSymbol);
+  add(model.humanOrtholog);
+  add(model.strainName);
+  return [...out];
+}
+
+const BY_GENE: ReadonlyMap<string, HumanizedModel[]> = (() => {
+  const m = new Map<string, HumanizedModel[]>();
+  for (const model of MODELS) {
+    for (const token of geneTokens(model)) {
+      const list = m.get(token);
+      if (list) list.push(model);
+      else m.set(token, [model]);
+    }
+  }
+  return m;
+})();
+
+/**
+ * Validated strain pages for a gene symbol, strongest evidence first.
+ * Only strains whose own page is indexable are returned, so a catalog page
+ * never links to a page we are asking Google to ignore.
+ */
+export function getHumanizedStrainsForGene(geneSymbol: string, limit = 6): HumanizedModel[] {
+  const key = geneSymbol.trim().replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  if (!key) return [];
+  const found = BY_GENE.get(key) ?? [];
+  return found
+    .filter(isIndexable)
+    .slice()
+    .sort(
+      (a, b) =>
+        Number(b.availability.live) - Number(a.availability.live) ||
+        b.evidenceScore - a.evidenceScore ||
+        a.strainName.localeCompare(b.strainName),
+    )
+    .slice(0, limit);
+}
+
+/** Every gene symbol token that has at least one indexable strain page. */
+export function getLinkableGeneTokens(): string[] {
+  return [...BY_GENE.entries()]
+    .filter(([, models]) => models.some(isIndexable))
+    .map(([token]) => token)
+    .sort();
+}

@@ -4,6 +4,7 @@
 
 import type { GeneRow, ModelTypeRow } from './db';
 import { REPORTER_FLUOROPHORES } from './synonymRedirects';
+import { titleParts } from './catalogTypeMap';
 
 export interface PageCopy {
   h1: string;
@@ -206,7 +207,8 @@ export function buildPageCopy(
   tally?: CatalogTally,
   characterized = false,
 ): PageCopy {
-  const h1 = `${gene.symbol} ${modelType.display_name} Mouse`;
+  const h1Parts = titleParts(modelType.slug, modelType.display_name);
+  const h1 = `${gene.symbol} ${h1Parts.phrase} ${h1Parts.noun}`;
   const humanized = modelType.slug === 'humanized';
   // Dec. 17: preserve the editor’s company-wide catalog qualifications and punctuation.
   const heroIntro = 'Since 1998, ingenious targeting laboratory has delivered 2,800+ custom mouse model projects with 100% germline transmission guarantee and 800+ peer reviewed publications. In addition, we have a catalog of over 18,000 ready-made or in-production lines for you to peruse.';

@@ -130,6 +130,32 @@ export function slugDisplayLabel(slug: string, fallback: string): string {
   return SLUG_DISPLAY_LABEL[slug.toLowerCase().trim()] ?? fallback;
 }
 
+/**
+ * Title and H1 phrasing, which is NOT always the display label.
+ *
+ * `overexpression` is displayed as "Overexpression / Safe Harbor" because both
+ * halves matter to a reader choosing a strategy. In a title that slash splits
+ * the phrase people actually search for — "<gene> overexpression mouse model"
+ * — so the title and H1 use the shorter head term and name the noun in full.
+ * Every other slug keeps its display label and its existing title, so only the
+ * overexpression pages change.
+ */
+const TITLE_PHRASE_BY_SLUG: Record<string, { phrase: string; noun: string }> = {
+  overexpression: { phrase: 'Overexpression', noun: 'Mouse Model' },
+};
+
+export interface TitleParts {
+  /** The modification as it should read in a title or H1. */
+  phrase: string;
+  /** The noun that follows it: "Mouse" for most pages, "Mouse Model" where set. */
+  noun: string;
+}
+
+/** Title and H1 wording for a model type; falls back to its display label. */
+export function titleParts(slug: string, displayName: string): TitleParts {
+  return TITLE_PHRASE_BY_SLUG[slug.toLowerCase().trim()] ?? { phrase: displayName, noun: 'Mouse' };
+}
+
 /** True when this slug has its own catalog match rule. */
 export function hasCatalogRuleForSlug(slug: string): boolean {
   return Object.prototype.hasOwnProperty.call(CATALOG_MATCH_BY_SLUG, slug.toLowerCase().trim());

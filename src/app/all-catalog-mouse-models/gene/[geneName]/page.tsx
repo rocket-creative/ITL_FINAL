@@ -4,6 +4,7 @@
  * NO generateStaticParams — zero impact on build time.
  */
 
+import GeneStrainLinks from '@/components/humanized/GeneStrainLinks';
 import type { Metadata } from 'next';
 import CatalogCustomDualCta from '@/components/UXUIDC/CatalogCustomDualCta';
 import GeneHubTrustBand from '@/components/gene-expansion/GeneHubTrustBand';
@@ -1026,6 +1027,8 @@ export default async function GenePage({ params, searchParams }: Props) {
             />
           </div>
         </section>
+
+        <GeneStrainLinks geneSymbol={geneName} />
 
       </main>
 

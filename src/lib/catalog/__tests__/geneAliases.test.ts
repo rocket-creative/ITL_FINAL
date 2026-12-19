@@ -9,9 +9,10 @@ import {
 
 describe('catalogGeneNamesFor', () => {
   it('returns the gene unchanged when it has no aliases', () => {
-    // Trp53 has no humanized counterpart in the catalog. Ldlr is no longer a
-    // valid example: the generated layer folds hLDLR into it.
-    expect(catalogGeneNamesFor('Trp53')).toEqual(['Trp53']);
+    // Htt has no humanized counterpart in the catalog. Ldlr is no longer a
+    // valid example: the generated layer folds hLDLR into it. Nor is Trp53,
+    // which now carries the human symbol Tp53 for redirect purposes.
+    expect(catalogGeneNamesFor('Htt')).toEqual(['Htt']);
   });
 
   it('puts the canonical symbol first', () => {
@@ -95,7 +96,7 @@ describe('alias map integrity', () => {
   it('helpers agree with each other', () => {
     expect(hasCatalogAliases('Apoe')).toBe(true);
     expect(hasCatalogAliases('Ldlr')).toBe(true); // hLDLR, via the generated layer
-    expect(hasCatalogAliases('Trp53')).toBe(false);
+    expect(hasCatalogAliases('Htt')).toBe(false); // Trp53 now carries Tp53
     expect(isAliasedGeneName('hAPOE3')).toBe(true);
     expect(isAliasedGeneName('Apoe')).toBe(false);
   });
@@ -180,5 +181,30 @@ describe('curated product pages keep their own URL', () => {
 
   it('still redirects an uncurated humanized name', () => {
     expect(canonicalGeneFor('hVEGFA')).toBe('Vegfa');
+  });
+});
+
+describe('human orthologue symbols for the p53 family', () => {
+  // /gene/Tp53/ and /gene/TP53/ both 404ed while /gene/Trp53/ served a full
+  // page, so the symbol most people type found nothing.
+  it('sends the human symbol to the mouse gene page', () => {
+    expect(canonicalGeneFor('Tp53')).toBe('Trp53');
+    expect(canonicalGeneFor('Tp63')).toBe('Trp63');
+    expect(canonicalGeneFor('Tp73')).toBe('Trp73');
+  });
+
+  it('matches whatever case the symbol is typed in', () => {
+    expect(canonicalGeneFor('TP53')).toBe('Trp53');
+    expect(canonicalGeneFor('tp53')).toBe('Trp53');
+  });
+
+  it('leaves the mouse symbol canonical', () => {
+    expect(canonicalGeneFor('Trp53')).toBeUndefined();
+    expect(isAliasedGeneName('Trp53')).toBe(false);
+  });
+
+  it('claims no catalog inventory, since no row is named for the human symbol', () => {
+    // The alias exists for the redirect only; Trp53's own rows are unaffected.
+    expect(catalogGeneNamesFor('Trp53')).toContain('Trp53');
   });
 });

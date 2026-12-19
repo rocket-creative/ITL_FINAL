@@ -2,6 +2,7 @@
  * Extracted catalog tier-1 page, unchanged output from original [modSlug]/page.tsx.
  */
 
+import GeneStrainLinks from '@/components/humanized/GeneStrainLinks';
 import { Fragment } from 'react';
 import Link from 'next/link';
 import type { ServerCatalogModel } from '@/lib/catalog/serverCatalog';
@@ -279,6 +280,8 @@ export default function GeneModCatalogPage({
         ) : null}
 
         <BreedThisLineWithItl lineName={`${geneName} ${modLabel}`} />
+
+        <GeneStrainLinks geneSymbol={geneName} />
 
         {/* Bottom dual-path CTA */}
         <section className="px-5" style={{ backgroundColor: '#f5f5f4', paddingTop: '3rem', paddingBottom: '3rem' }}>

@@ -113,3 +113,72 @@ describe('build_inquiry robots directive (real call path)', () => {
     expect(meta.title).toBe('Trp53 Humanized mouse');
   });
 });
+
+describe('gain of function gate', () => {
+  const overexpressionType: ModelTypeRow = {
+    id: 'o',
+    slug: 'overexpression',
+    display_name: 'Overexpression / Safe Harbor',
+    parent_id: null,
+    is_per_gene: true,
+    synonyms: [],
+    gate_rule: 'gain_of_function',
+  };
+
+  // Il6, Tnf and Vegfa are all stored as disease_associated = false with
+  // expression_specificity = 'unknown', which failed every original condition.
+  const studiedButUnflagged: GeneRow = {
+    ...baseGene,
+    symbol: 'Il6',
+    impc_viability: 'unknown',
+    expression_specificity: 'unknown',
+    expression_profile: {},
+    disease_associated: false,
+    clinvar_pathogenic_count: 0,
+    omim_ids: [],
+    has_human_ortholog: true,
+    existing_allele_count: 8,
+  };
+
+  it('passes a studied locus the flags missed', () => {
+    const r = computeIsIndexable(studiedButUnflagged, overexpressionType);
+    expect(r.pass).toBe(true);
+  });
+
+  it('still fails a locus with no alleles on record', () => {
+    const r = computeIsIndexable(
+      { ...studiedButUnflagged, existing_allele_count: 0 },
+      overexpressionType,
+    );
+    expect(r.pass).toBe(false);
+    expect(r.reason).toContain('overexpression');
+  });
+
+  it('still fails a gene with no human ortholog', () => {
+    const r = computeIsIndexable(
+      { ...studiedButUnflagged, has_human_ortholog: false },
+      overexpressionType,
+    );
+    expect(r.pass).toBe(false);
+  });
+
+  it('keeps the thinness gate in force', () => {
+    // Ortholog + alleles is exactly two signals, so removing either drops the
+    // page below the threshold even though the type gate now passes.
+    const thin: GeneRow = {
+      ...studiedButUnflagged,
+      has_human_ortholog: true,
+      existing_allele_count: 1,
+    };
+    expect(countDataSignals(thin)).toBe(2);
+    expect(computeIsIndexable(thin, overexpressionType).pass).toBe(true);
+  });
+
+  it('leaves the disease associated route working', () => {
+    const r = computeIsIndexable(
+      { ...studiedButUnflagged, existing_allele_count: 0, disease_associated: true },
+      overexpressionType,
+    );
+    expect(r.pass).toBe(true);
+  });
+});

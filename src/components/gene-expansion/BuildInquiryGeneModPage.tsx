@@ -2,6 +2,7 @@
  * build_inquiry gene × modification page, spec §6.
  */
 
+import GeneStrainLinks from '@/components/humanized/GeneStrainLinks';
 import Link from 'next/link';
 import { getRelatedGenes, getModelsByGene } from '@/lib/catalog/serverCatalog';
 import { UXUIDCNavigation, UXUIDCFooter, CatalogCustomDualCta } from '@/components/UXUIDC';
@@ -234,6 +235,8 @@ export default async function BuildInquiryGeneModPage({ ctx, modSlug }: BuildInq
             </Link>
           </div>
         </section>
+
+        <GeneStrainLinks geneSymbol={gene.symbol} />
 
         {/* Bottom dual-path CTA */}
         <section className="px-5" style={{ backgroundColor: '#f5f5f4', paddingTop: '3rem', paddingBottom: '3rem' }}>
