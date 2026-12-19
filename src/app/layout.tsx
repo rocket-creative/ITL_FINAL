@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { CommercialCTATracker } from "@/components/UXUIDC";
 import BuildAwarenessBanner from "@/components/UXUIDC/BuildAwarenessBanner";
 import { BannerVisibilityProvider } from "@/components/UXUIDC/BannerVisibilityContext";
+import { quoteRoutingMode } from "@/lib/catalog/quoteRoutingPolicy";
 import { ROOT_CATALOG_FIRST_META } from "@/lib/seo";
 import { organizationNode, webSiteNode } from "@/lib/seo/organization";
 
@@ -69,6 +70,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Staging routing uses fictional contacts: keep analytics and HubSpot tracking
+  // (including HubSpot collected forms) off so nothing reaches live systems.
+  const loadTracking = quoteRoutingMode() !== "staging";
   return (
     <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <head>
@@ -92,7 +96,7 @@ export default function RootLayout({
         />
         {/* Google Tag Manager - container loader. Must initialize dataLayer before gtag.js
             so any early dataLayer.push calls are queued for the GTM container. */}
-        {GTM_ID && (
+        {loadTracking && GTM_ID && (
           <Script
             id="gtm-loader"
             strategy="afterInteractive"
@@ -102,7 +106,7 @@ export default function RootLayout({
           />
         )}
         {/* Google tag (gtag.js) - single loader for GA4 + Google Ads */}
-        {(GA_MEASUREMENT_ID || GOOGLE_ADS_ID) && (
+        {loadTracking && (GA_MEASUREMENT_ID || GOOGLE_ADS_ID) && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID || GOOGLE_ADS_ID}`}
@@ -126,7 +130,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {/* GTM noscript fallback - required by GTM install spec */}
-        {GTM_ID && (
+        {loadTracking && GTM_ID && (
           <noscript>
             <iframe
               src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -137,10 +141,10 @@ export default function RootLayout({
           </noscript>
         )}
         {/* Additional Tracking Pixels: HubSpot, etc */}
-        <AllPixels />
-        {isVercel ? <Analytics /> : null}
+        {loadTracking && <AllPixels />}
+        {loadTracking && isVercel ? <Analytics /> : null}
         {/* Funnel attribution: cta_click via the existing gtag.js tag */}
-        <CommercialCTATracker />
+        {loadTracking && <CommercialCTATracker />}
 
         {/* Skip to main content link for accessibility */}
         <a href="#main-content" className="skip-link">

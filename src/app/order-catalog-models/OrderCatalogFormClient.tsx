@@ -6,7 +6,7 @@
  * Receives initialModel from Server Component (searchParams)
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import BreadcrumbSchema from '@/components/UXUIDC/BreadcrumbSchema';
 import Link from 'next/link';
 import { UXUIDCNavigation, UXUIDCFooter, UXUIDCAnimatedFAQ, CatalogSearch } from '@/components/UXUIDC';
@@ -171,9 +171,48 @@ const testimonials = [
 interface OrderCatalogFormClientProps {
   initialModel?: string;
   initialCatalog?: string;
+  /** Staging only: route the inquiry through /api/catalog/inquiry instead of posting to HubSpot. */
+  serverRouting?: boolean;
 }
 
-export default function OrderCatalogFormClient({ initialModel, initialCatalog }: OrderCatalogFormClientProps) {
+function newInquiryId() {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) =>
+        (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16));
+}
+
+export default function OrderCatalogFormClient({ initialModel, initialCatalog, serverRouting = false }: OrderCatalogFormClientProps) {
+  // One id per inquiry: kept across retries so the server never routes it twice,
+  // replaced only after the inquiry is recorded.
+  const inquiryIdRef = useRef<string | null>(null);
+  const [routingNote, setRoutingNote] = useState<string | null>(null);
+  async function submitThroughServer(payload: Record<string, string | string[]>) {
+    inquiryIdRef.current ??= newInquiryId();
+    const fields = Object.fromEntries(
+      Object.entries(payload).map(([k, v]) => [k, Array.isArray(v) ? v.join(';') : v]),
+    );
+    try {
+      const response = await fetch('/api/catalog/inquiry/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ inquiryId: inquiryIdRef.current, fields }),
+        cache: 'no-store',
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.recorded !== true) {
+        setRoutingNote('We could not record your inquiry. Please try again, or email inquiry@genetargeting.com.');
+        return { success: false };
+      }
+      inquiryIdRef.current = null;
+      setRoutingNote(`Staging: routed to ${result.route === 'standard' ? 'standard quote path' : 'manual review'} (${result.reason}). Nothing was sent to HubSpot.`);
+      return { success: true };
+    } catch {
+      setRoutingNote('We could not record your inquiry. Please try again, or email inquiry@genetargeting.com.');
+      return { success: false };
+    }
+  }
+
   const [showCatalogSearch, setShowCatalogSearch] = useState(false);
   const initialValues = (initialModel || initialCatalog)
     ? { strain_name: initialModel ?? '', catalog_number: initialCatalog ?? '' }
@@ -403,12 +442,16 @@ export default function OrderCatalogFormClient({ initialModel, initialCatalog }:
                     formGuid="33db5512-e78d-493c-be5b-ebc4e82cfc51"
                     fields={fallbackFields}
                     submitButtonText="Submit Order Inquiry"
-                    successMessage="Thank you! We'll contact you within 1 business day with availability and pricing."
+                    submitOverride={serverRouting ? submitThroughServer : undefined}
+                    successMessage={serverRouting ? (routingNote ?? 'Inquiry recorded.') : "Thank you! We'll contact you within 1 business day with availability and pricing."}
                     initialValues={initialValues}
-                    onSuccess={() => {
+                    onSuccess={serverRouting ? undefined : () => {
                       window.location.assign(ORDER_CATALOG_THANK_YOU);
                     }}
                   />
+                  {serverRouting && routingNote && (
+                    <p className="mt-3 text-sm" role="status">{routingNote}</p>
+                  )}
                   <button
                     onClick={() => setShowCatalogSearch(!showCatalogSearch)}
                     style={{
