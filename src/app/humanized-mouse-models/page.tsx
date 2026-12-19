@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import CatalogCustomDualCta from '@/components/UXUIDC/CatalogCustomDualCta';
 
 import Link from 'next/link';
+import ValidatedStrainTeaser from '@/components/humanized/ValidatedStrainTeaser';
 import UXUIDCNavigation from '@/components/UXUIDC/Navigation';
 import UXUIDCFooter from '@/components/UXUIDC/Footer';
 import UXUIDCAnimatedFAQ from '@/components/UXUIDC/AnimatedFAQ';
@@ -949,8 +950,10 @@ export default function HumanizedMouseModelsPage() {
             </div>
           </div>
         </section>
+
+        <ValidatedStrainTeaser />
       </main>
-      
+
       <UXUIDCFooter />
       
       {/* Schema.org Structured Data */}

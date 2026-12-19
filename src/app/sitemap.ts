@@ -21,6 +21,7 @@ import { CRE_DRIVERS } from '@/lib/search/creDrivers';
 import { REVENUE_PILLAR_PATHS } from '@/lib/seo/revenuePillars';
 import { resolveCanonicalModSlug } from '@/lib/gene-expansion/synonymRedirects';
 import { customGeneSitemapPaths } from '@/content/custom-gene-pages/registry';
+import { getAllHumanizedModels, isIndexable } from '@/lib/humanizedModels';
 
 type SitemapEntry = {
   url: string;
@@ -314,6 +315,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
+    });
+  }
+
+  // Validated humanized strains — the A–Z index is the crawl path into the
+  // per-strain pages, so it ranks alongside the catalog surfaces.
+  entries.push({
+    url: url('/humanized-mouse-models/validated-strains'),
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  });
+
+  for (const model of getAllHumanizedModels()) {
+    if (!isIndexable(model)) continue;
+    entries.push({
+      url: url(`/humanized-mouse-models/${model.slug}`),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: model.availability.live ? 0.9 : 0.7,
     });
   }
 
