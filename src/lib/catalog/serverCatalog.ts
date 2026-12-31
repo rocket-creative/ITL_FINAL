@@ -6,6 +6,7 @@
 
 import { cache } from 'react';
 import { catalogNumberCanonical, normalizeCatalogQuery } from './catalogQuery';
+import { findRosa26CatalogRows, findExplicitOverexpressionCatalogRows } from './catalogIntentRows';
 import { publicCatalogDescription } from './publicCatalogDescription';
 import { supabase, type CatalogRow } from './supabaseClient';
 import { canonicalGeneFor, catalogGeneNamesFor, isAliasedGeneName } from './geneAliases';
@@ -73,6 +74,10 @@ export async function serverSearch(
       .limit(limit);
     if (data && data.length > 0) return data.map(toModel);
   }
+
+  const intentRows = await findRosa26CatalogRows(query, limit)
+    ?? await findExplicitOverexpressionCatalogRows(query, limit);
+  if (intentRows !== null) return intentRows.map(toModel);
 
   const q = normalizeCatalogQuery(query);
   if (!q) return [];

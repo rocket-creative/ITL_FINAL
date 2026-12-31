@@ -14,6 +14,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { catalogNumberCanonical, normalizeCatalogQuery } from '@/lib/catalog/catalogQuery';
+import { findRosa26CatalogRows, findExplicitOverexpressionCatalogRows } from '@/lib/catalog/catalogIntentRows';
 import { publicCatalogDescription } from '@/lib/catalog/publicCatalogDescription';
 import { supabase, type CatalogRow, type CatalogStats } from '@/lib/catalog/supabaseClient';
 
@@ -80,6 +81,25 @@ async function searchCatalog(query: string, limit: number): Promise<NextResponse
         { headers: cache1m }
       );
     }
+  }
+
+  const intentRows = await findRosa26CatalogRows(query, limit)
+    ?? await findExplicitOverexpressionCatalogRows(query, limit);
+  // Recognized intent: never substitute broad unrelated fallback matches.
+  if (intentRows !== null) {
+    return NextResponse.json({
+      models: intentRows.map(r => ({
+        id: String(r.id),
+        geneName: r.gene_name,
+        modelAbbrev: r.model_abbreviation,
+        modelType: r.model_type,
+        category: r.category,
+        availability: r.availability,
+        catalogNumber: r.itl_catalog_number,
+        description: publicCatalogDescription(r.gene_name, r.description),
+      })),
+      total: intentRows.length,
+    }, { headers: cache1m });
   }
 
   const q    = normalizeCatalogQuery(query);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeCatalogQuery, textMatchesQuery } from '../catalogQuery';
+import { normalizeCatalogQuery, textMatchesQuery, rosa26CatalogIntent, explicitOverexpressionTarget } from '../catalogQuery';
 
 describe('normalizeCatalogQuery', () => {
   it('rewrites a hyphenated catalog number to the stored prefix-space form', () => {
@@ -45,6 +45,29 @@ describe('normalizeCatalogQuery', () => {
     expect(normalizeCatalogQuery('PD-1')).toBe('PD-1');
     expect(normalizeCatalogQuery('Flt4 conditional knockout')).toBe('Flt4 conditional knockout');
     expect(normalizeCatalogQuery('Cre-lox')).toBe('Cre-lox');
+  });
+});
+
+describe('curated catalog intent', () => {
+  it.each(['Rosa', 'Rosa26', 'ROSA26', 'R26', 'rosa mice', 'Rosa26 mouse models', 'R26 strains', 'Gt(ROSA)26Sor'])('resolves the Rosa26 locus query %s', input => {
+    expect(rosa26CatalogIntent(input)).toBe('locus');
+  });
+
+  it.each(['R26 overexpression', 'Rosa26 overexpression mouse model', 'Rosa over-expression mice'])('keeps explicit overexpression intent for %s', input => {
+    expect(rosa26CatalogIntent(input)).toBe('overexpression');
+  });
+
+  it.each(['R260', 'Rosa3', 'R26-Cre', 'Rosa26 Ythdc1', 'Sox2', 'KI 190059', 'Ythdc1 overexpression mouse model'])('does not broaden unrelated or qualified query %s', input => {
+    expect(rosa26CatalogIntent(input)).toBeNull();
+  });
+
+  it('recognizes explicit target intent without changing the stored integration locus', () => {
+    expect(explicitOverexpressionTarget('Ythdc1 overexpression mouse model')).toBe('Ythdc1');
+    expect(explicitOverexpressionTarget('Sox2 over-expression mice')).toBe('Sox2');
+    expect(explicitOverexpressionTarget('conditional overexpression mouse model')).toBeNull();
+    expect(explicitOverexpressionTarget('gene overexpression')).toBeNull();
+    expect(explicitOverexpressionTarget('R26-CAG-LSL-Ythdc1-IRES-EGFP')).toBeNull();
+    expect(explicitOverexpressionTarget('KI 190059')).toBeNull();
   });
 });
 

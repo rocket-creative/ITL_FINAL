@@ -8,7 +8,8 @@ import { searchSiteIndex } from '@/lib/search/siteIndex';
 import { searchHumanizedPages } from '@/lib/search/humanizedPages';
 import { catalogTargetIntent, catalogTargetScore, hasCatalogCategory } from '@/lib/search/catalogTargetMatch';
 import { checkRateLimit } from '@/lib/search/rateLimit';
-import { catalogNumberCanonical, normalizeCatalogQuery } from '@/lib/catalog/catalogQuery';
+import { findRosa26CatalogRows } from '@/lib/catalog/catalogIntentRows';
+import { catalogNumberCanonical, normalizeCatalogQuery, rosa26CatalogIntent } from '@/lib/catalog/catalogQuery';
 import { supabase } from '@/lib/catalog/supabaseClient';
 import { getCachedCatalogGeneNames } from '@/lib/search/catalogGeneCache';
 import { parseQuery } from '@/lib/search/parseQuery';
@@ -51,7 +52,7 @@ type DbCatalogRow = {
   category?: string | null;
 };
 
-function rowToCatalogPayload(r: DbCatalogRow, showModel = false): CatalogPayload {
+function rowToCatalogPayload(r: DbCatalogRow, showModel = false, showRosa26Locus = false): CatalogPayload {
   const gene = r.gene_name || r.model_abbreviation || '';
   return {
     id: String(r.id),
@@ -59,6 +60,7 @@ function rowToCatalogPayload(r: DbCatalogRow, showModel = false): CatalogPayload
     url: `/all-catalog-mouse-models/gene/${encodeURIComponent(gene)}`,
     subtitle: [
       showModel ? r.itl_catalog_number : null,
+      showRosa26Locus ? 'Rosa26 locus (R26)' : null,
       r.model_type,
       showModel && hasCatalogCategory(r, 'overexpression') ? 'Overexpression' : null,
       showModel && r.model_type?.toLowerCase() !== 'humanized' && hasCatalogCategory(r, 'target-humanized')
@@ -204,6 +206,9 @@ async function mergedCatalogResults(
   parsed: ReturnType<typeof parseQuery>,
   limit: number
 ): Promise<CatalogPayload[]> {
+  const rosa26Rows = await findRosa26CatalogRows(rawQuery, limit);
+  if (rosa26Rows !== null) return rosa26Rows.map(row => rowToCatalogPayload(row, true, true));
+
   const seen = new Set<number>();
   const rows: DbCatalogRow[] = [];
   const pushRows = (arr: DbCatalogRow[]) => {
@@ -333,18 +338,19 @@ export async function GET(request: NextRequest) {
   try {
     const catalogGenesArr = await getCachedCatalogGeneNames();
     const catalogGeneSet = new Set(catalogGenesArr);
-    const parsed = parseQuery(query, catalogGenesArr);
+    const rosa26Intent = rosa26CatalogIntent(query);
+    const parsed = parseQuery(rosa26Intent ? 'Rosa26' : query, catalogGenesArr);
 
     const [catalogHits, humanizedPages] = await Promise.all([
       mergedCatalogResults(catalogQuery, parsed, catalogCap),
       searchHumanizedPages(parsed).catch(() => []),
     ]);
 
-    const siteResults = [...humanizedPages, ...searchSiteIndex(query, SITE_MAX_RESULTS, { parsed })]
+    const siteResults = [...humanizedPages, ...searchSiteIndex(rosa26Intent ? 'Rosa26' : query, SITE_MAX_RESULTS, { parsed })]
       .slice(0, SITE_MAX_RESULTS);
     // Keep verified Humanized pages in site results instead of duplicating
     // them as synthetic recommendations under Catalog Models.
-    const bestBet = parsed.modifiers.includes('overexpression') ||
+    const bestBet = rosa26Intent || parsed.modifiers.includes('overexpression') ||
       (parsed.modificationTypes[0] === 'Humanized' && humanizedPages.length)
       ? null
       : composeBestBet(parsed, catalogGeneSet);

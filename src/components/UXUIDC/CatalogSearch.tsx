@@ -12,6 +12,7 @@ import { Fragment, useState, useEffect, useCallback, useRef, useId } from 'react
 import Link from 'next/link';
 import { availabilityColor, availabilityLabel, availabilityShortLabel, isDeveloping, isLive } from '@/lib/catalog/availability';
 import { modelTypeAbbrev } from '@/lib/catalog/modelType';
+import { rosa26CatalogIntent } from '@/lib/catalog/catalogQuery';
 
 export interface CatalogModel {
   id: string;
@@ -257,6 +258,15 @@ export function CatalogSearch({
               </button>
             )}
           </div>
+
+          {rosa26CatalogIntent(searchTerm) && !isSearching && (
+            <p style={{ fontSize: '.85rem', lineHeight: 1.55, color: '#444', margin: '0 0 16px' }}>
+              Rosa26 locus matches include records named R26 or Gt(ROSA)26Sor.
+              Original gene names and model identifiers are preserved.
+              {' '}<Link href="/all-catalog-mouse-models/gene/R26/" style={{ color: '#006666', textDecoration: 'underline' }}>Browse all R26 catalog models</Link>
+              {' · '}<Link href="/rosa26/" style={{ color: '#006666', textDecoration: 'underline' }}>About Rosa26 targeting</Link>
+            </p>
+          )}
 
           {/* Availability filter chips */}
           {results.length > 0 && (
