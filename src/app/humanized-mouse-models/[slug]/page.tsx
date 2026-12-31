@@ -14,6 +14,7 @@ import UXUIDCFooter from '@/components/UXUIDC/Footer';
 import CatalogCustomDualCta from '@/components/UXUIDC/CatalogCustomDualCta';
 import TargetingSchematic from '@/components/humanized/TargetingSchematic';
 import { buildFeaturedProductOffer } from '@/lib/seo/productSchema';
+import { strainDisplayName } from '@/lib/strainDisplayName';
 import {
   describeEvidence,
   getHumanizedModel,
@@ -301,7 +302,7 @@ export default async function HumanizedModelPage({
   const strainRows: { parameter: string; detail: string }[] = [
     { parameter: 'Strain name', detail: model.strainName },
     ...(model.catalogNumber ? [{ parameter: 'Catalog number', detail: model.catalogNumber }] : []),
-    { parameter: 'Nomenclature', detail: model.nomenclature },
+    { parameter: 'Nomenclature', detail: strainDisplayName(model.nomenclature) },
     ...(model.background ? [{ parameter: 'Background', detail: model.background }] : []),
     ...(model.design.targetedLoci.length
       ? [{ parameter: 'Targeted loci', detail: model.design.targetedLoci.join(', ') }]
